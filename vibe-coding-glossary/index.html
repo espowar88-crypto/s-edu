@@ -393,6 +393,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 .related b{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.live *,.live *:before,.live *:after{animation-iteration-count:1!important}}
+.chapter-link .pg{white-space:nowrap;flex:none;text-align:right;min-width:1.9em}
+@media(max-width:700px){
+.chapter-list.compact .chapter-link{padding:6px 0;align-items:flex-end}
+.chapter-list.compact .chapter-link .roman{align-self:center}
+.chapter-list.compact .chapter-link>span:nth-child(2){flex:0 1 auto;min-width:0}
+.chapter-list.compact .chapter-link small{display:block;margin:1px 0 0;font-size:.78rem;line-height:1.35}
+.chapter-list.compact .leaders{margin-bottom:.45em}
+.contents-extra{gap:2px 20px}
+.contents-extra button.text-link{margin-left:0}
+.contents-extra button.text-link::before{display:none}
+}
+.term-list .term-link .pg{white-space:nowrap;flex:none}
+@media(max-width:700px){
+.term-list.many{columns:1!important}
+.term-list.many li .term-link{font-size:.95rem;padding:3px 0}
+.term-list.many li .term-link>span:first-child{white-space:nowrap}
+}
 
 @keyframes k1{0%{transform:scale(2.4) rotate(-8deg);opacity:0}25%,100%{transform:none;opacity:1}}@keyframes k2{0%,25%{transform:translateX(120px);opacity:0}50%{transform:translateX(-8px);opacity:1}60%,100%{transform:none}}.lv .k1{animation:k1 3s infinite cubic-bezier(.3,1.4,.5,1)}.lv .k2{animation:k2 3s infinite ease-out;color:#f0cb83}
 .lv .caret{display:inline-block;width:3px;height:1em;background:#f0cb83;margin-left:3px;vertical-align:-3px;animation:blink .8s steps(1) infinite}@keyframes blink{50%{opacity:0}}
