@@ -416,11 +416,12 @@ body:before{transition:background .8s ease}
 html.desk-dusk body:before{background:linear-gradient(rgba(44,28,14,.58),rgba(30,18,8,.66))}
 html.desk-night body:before{background:radial-gradient(ellipse at 50% 30%,rgba(22,30,62,.72),rgba(8,12,28,.86))}
 html.desk-dim.dimming body:before{background:rgba(14,12,22,.66)}
-:is(html.desk-dusk,html.desk-night,html.dimming) :is(.mast,.mast a,.mast button,.mast span,.open-button,.turn-nav,.turn-nav button,.turn-nav span){color:#f1e8d2}
+:is(html.desk-dusk,html.desk-night,html.dimming) :is(.mast,.mast a,.mast button,.mast span,.closed-meta,.open-button,.turn-nav,.turn-nav *){color:#f1e8d2}
 :is(html.desk-dusk,html.desk-night,html.dimming) .mast{border-bottom-color:#f1e8d24d}
 :is(html.desk-dusk,html.desk-night,html.dimming) :is(.tools #closeBook,.turn-nav button){border-color:#f1e8d266}
 :is(html.desk-dusk,html.desk-night,html.dimming) :is(.open-button:before,.open-button:after){background:#d8cba8}
 :is(html.desk-dusk,html.desk-night,html.dimming) .mast svg{color:#f1e8d2}
+:is(html.desk-dusk,html.desk-night,html.dimming) #locationLabel{color:#d9cfb6}
 
 @keyframes k1{0%{transform:scale(2.4) rotate(-8deg);opacity:0}25%,100%{transform:none;opacity:1}}@keyframes k2{0%,25%{transform:translateX(120px);opacity:0}50%{transform:translateX(-8px);opacity:1}60%,100%{transform:none}}.lv .k1{animation:k1 3s infinite cubic-bezier(.3,1.4,.5,1)}.lv .k2{animation:k2 3s infinite ease-out;color:#f0cb83}
 .lv .caret{display:inline-block;width:3px;height:1em;background:#f0cb83;margin-left:3px;vertical-align:-3px;animation:blink .8s steps(1) infinite}@keyframes blink{50%{opacity:0}}
@@ -5803,7 +5804,7 @@ const SIGIL_COLORS={
   rose:  {name:'장미 금',line:'#cf8a70',deep:'#975443',pale:'#ffe2d2',glow:'rgba(255,186,155,1)',pen:'#fff4ee',penGlow:'#ffbfa3',halo:[255,215,195],leak:[255,165,125],bloom:.25}
 };
 const SIGIL_DESKS={paper:'밝은 종이 책상',dim:'펼칠 때만 어둡게',dusk:'저녁 책상',night:'밤하늘 책상'};
-const sigilTheme={desk:'paper',circle:'gold'};
+const sigilTheme={desk:'night',circle:'bright'};
 function applyDesk(){const r=document.documentElement;for(const k in SIGIL_DESKS)r.classList.toggle('desk-'+k,sigilTheme.desk===k);}
 applyDesk();
 function drawCelestialLight(scene,box,end,duration,pre=0){
