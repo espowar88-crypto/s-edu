@@ -1,0 +1,178 @@
+바이브코딩 용어사전 · 새 그림 81장 (시트 9장)
+쓰는 법: 제미나이 새 대화에 참고 그림 4장(style-ref 폴더의 ai-1, code-3, visual-9, motion-10)을 먼저 붙이고, 아래 시트 프롬프트를 하나씩 통째로 붙여 넣어요.
+한 대화에서 시트를 이어서 만들면 그림체가 더 고르게 나와요. 칸에 글자가 들어가면 아래 '고치기 프롬프트'를 보내요.
+
+=== 시트 1 (8장 글자 움직임) ===
+칸 순서: 1.키네틱 타이포그래피 / 2.타자기 효과 / 3.스크램블 / 4.마스크 리빌 / 5.스태거 / 6.블러 인 / 7.시머 / 8.글리치 / 9.스플릿 플랩
+
+Using the attached reference images for style, create ONE image that is a 3 × 3 grid of nine separate illustrations, like a sheet of engraved book plates. Every cell has the same size and is separated by wide plain white gutters so each illustration can be cut out cleanly. Each illustration is its own vignette with its own subject; nothing crosses into another cell. No numbers, captions, labels, grid lines or borders anywhere.
+
+Style for every illustration: black-ink engraving like a plate from a 19th-century encyclopedia or storybook. Fine parallel hatching and cross-hatching for shading, light stippling, crisp confident outlines. Monochrome only: pure black lines on a pure white background. No color, no gray wash, no paper texture. Realistic, gentle and friendly for children, not cartoonish. Absolutely no text, letters or numbers.
+
+Cells, read left to right, top to bottom:
+Top left: A small wooden puppet theater stage with its curtains open, where three marionette puppets on strings leap, bow and wave in lively poses.
+Top middle: An old-fashioned mechanical typewriter on a wooden desk with a blank sheet of paper rolled into it, keys slightly raised as if being pressed.
+Top right: Jigsaw puzzle pieces tumbling through the air and settling into place on a table, where the puzzle picture of a simple tree is almost complete.
+Middle left: A theater stage whose heavy velvet curtain is halfway raised, revealing the lower half of a painted landscape backdrop and the wooden stage floor.
+Center: A long winding line of wooden dominoes on a table, the first several already toppled in sequence and the next one mid-fall.
+Middle right: A calm lake at dawn where a bank of morning mist is lifting, gradually revealing a mountain and pine trees on the far shore.
+Bottom left: A polished silver serving tray tilted on a table, with a bright diagonal gleam of light sweeping across its surface.
+Bottom middle: An old wooden-cabinet television set with a rounded screen showing jittering horizontal bands of static and a slightly torn, shifted picture.
+Bottom right: A vintage desk flip clock with several hinged flaps caught mid-turn; the faces of the flaps are blank.
+
+
+=== 시트 2 (8장 글자 움직임 · 9장 움직임 이름) ===
+칸 순서: 1.트래킹 인 / 2.웨이브 / 3.하이라이트 / 4.3D 플립 / 5.카운트 업 / 6.텍스트 스플릿 / 7.자막 팝 / 8.가변 글꼴 / 9.리니어
+
+Using the attached reference images for style, create ONE image that is a 3 × 3 grid of nine separate illustrations, like a sheet of engraved book plates. Every cell has the same size and is separated by wide plain white gutters so each illustration can be cut out cleanly. Each illustration is its own vignette with its own subject; nothing crosses into another cell. No numbers, captions, labels, grid lines or borders anywhere.
+
+Style for every illustration: black-ink engraving like a plate from a 19th-century encyclopedia or storybook. Fine parallel hatching and cross-hatching for shading, light stippling, crisp confident outlines. Monochrome only: pure black lines on a pure white background. No color, no gray wash, no paper texture. Realistic, gentle and friendly for children, not cartoonish. Absolutely no text, letters or numbers.
+
+Cells, read left to right, top to bottom:
+Top left: Children who were scattered across a schoolyard walking in toward one another to form a neat line, the nearest ones already shoulder to shoulder.
+Top middle: A row of cheering spectators on wooden stadium benches raising their arms one after another, forming a rolling wave along the row.
+Top right: A hand drawing a thick marker stripe across one line in an open book; the lines of text are only illegible squiggles.
+Middle left: A hand flicking a coin into the air with the thumb; the coin is caught mid-spin, shown edge-on with faint motion arcs around it.
+Center: A hand holding an old metal mechanical tally counter with its thumb on the button; the number window is blank.
+Middle right: A child's hands uncoupling the cars of a long wooden toy train on the floor, the separated cars spaced out in a row.
+Bottom left: Popcorn kernels bursting and leaping out of an open pan on a stove, a few fluffy pieces caught in mid-air.
+Bottom middle: A hand pump inflating a balloon on a table, beside two smaller balloons shown less and less full, as a row from thin to plump.
+Bottom right: An old department-store escalator with a few people standing calmly on its steps, the handrail curving smoothly.
+
+
+=== 시트 3 (9장 움직임 이름) ===
+칸 순서: 1.이즈 인 / 2.이즈 아웃 / 3.이즈 인 아웃 / 4.스프링 / 5.바운스 / 6.오버슈트 / 7.안티시페이션 / 8.엘라스틱 / 9.스텝
+
+Using the attached reference images for style, create ONE image that is a 3 × 3 grid of nine separate illustrations, like a sheet of engraved book plates. Every cell has the same size and is separated by wide plain white gutters so each illustration can be cut out cleanly. Each illustration is its own vignette with its own subject; nothing crosses into another cell. No numbers, captions, labels, grid lines or borders anywhere.
+
+Style for every illustration: black-ink engraving like a plate from a 19th-century encyclopedia or storybook. Fine parallel hatching and cross-hatching for shading, light stippling, crisp confident outlines. Monochrome only: pure black lines on a pure white background. No color, no gray wash, no paper texture. Realistic, gentle and friendly for children, not cartoonish. Absolutely no text, letters or numbers.
+
+Cells, read left to right, top to bottom:
+Top left: A child on a wooden sled just beginning to slide down from the top of a snowy hill, with a long smooth slope stretching below.
+Top middle: A steam locomotive slowly pulling into a station platform, a puff of steam rising, with a station clock and waiting benches.
+Top right: A child riding a bicycle gently squeezing the brakes as they slow down before a striped pedestrian crossing.
+Middle left: A jack-in-the-box with its lid flung open and a smiling clown puppet bouncing on its coiled spring above the box.
+Center: A rubber ball bouncing across a wooden floor, its path shown as a series of shrinking arcs drawn with dotted lines.
+Middle right: A child in socks sliding on a polished school corridor floor, arms out for balance, gliding just past a line painted on the floor.
+Bottom left: A child crouched at the edge of a sandpit, knees bent and arms swung back, about to leap forward in a long jump.
+Bottom middle: Two fingers stretching a rubber band that is quivering after being plucked, its vibration shown with soft repeated outlines.
+Bottom right: An old wall clock with a plain face without numerals and only tick marks, the thin second hand caught between two marks.
+
+
+=== 시트 4 (9장 움직임 이름) ===
+칸 순서: 1.큐빅 베지어 / 2.듀레이션 / 3.딜레이 / 4.팔로 스루 / 5.시퀀스 / 6.페이드 인·아웃 / 7.슬라이드 / 8.스케일 인 / 9.줌
+
+Using the attached reference images for style, create ONE image that is a 3 × 3 grid of nine separate illustrations, like a sheet of engraved book plates. Every cell has the same size and is separated by wide plain white gutters so each illustration can be cut out cleanly. Each illustration is its own vignette with its own subject; nothing crosses into another cell. No numbers, captions, labels, grid lines or borders anywhere.
+
+Style for every illustration: black-ink engraving like a plate from a 19th-century encyclopedia or storybook. Fine parallel hatching and cross-hatching for shading, light stippling, crisp confident outlines. Monochrome only: pure black lines on a pure white background. No color, no gray wash, no paper texture. Realistic, gentle and friendly for children, not cartoonish. Absolutely no text, letters or numbers.
+
+Cells, read left to right, top to bottom:
+Top left: A wooden roller coaster track curving gently upward and then plunging steeply downward, with an empty cart at the top of the rise.
+Top middle: An hourglass on a wooden table with sand streaming from the upper bulb into the lower one, half of it already fallen.
+Top right: Three children crouched at a chalk starting line on a running track, waiting, while a teacher raises a hand ready to give the start signal.
+Middle left: A girl who has just stopped running, her long knitted scarf and her hair still swinging forward in front of her.
+Center: Two runners on a track at the moment of a relay handoff, one stretching out a baton and the other reaching back to take it.
+Middle right: A small village of cottages at sunrise, the sun peeking over the hills and soft light spreading across the rooftops.
+Bottom left: A traditional sliding wooden door with a paper-paneled lattice, pushed halfway open to reveal a sunny garden.
+Bottom middle: A child gently blowing through a bubble wand, a large soap bubble swelling and about to float free, with smaller bubbles nearby.
+Bottom right: A magnifying glass held over a fallen leaf on a table, the leaf's veins appearing large and detailed inside the lens.
+
+
+=== 시트 5 (9장 움직임 이름) ===
+칸 순서: 1.플립 / 2.회전 / 3.와이프 / 4.푸시 / 5.크로스페이드 / 6.모핑 / 7.드로 온 / 8.요요 / 9.셰이크
+
+Using the attached reference images for style, create ONE image that is a 3 × 3 grid of nine separate illustrations, like a sheet of engraved book plates. Every cell has the same size and is separated by wide plain white gutters so each illustration can be cut out cleanly. Each illustration is its own vignette with its own subject; nothing crosses into another cell. No numbers, captions, labels, grid lines or borders anywhere.
+
+Style for every illustration: black-ink engraving like a plate from a 19th-century encyclopedia or storybook. Fine parallel hatching and cross-hatching for shading, light stippling, crisp confident outlines. Monochrome only: pure black lines on a pure white background. No color, no gray wash, no paper texture. Realistic, gentle and friendly for children, not cartoonish. Absolutely no text, letters or numbers.
+
+Cells, read left to right, top to bottom:
+Top left: A hand turning over a playing card on a table, the card caught halfway so its blank face is just becoming visible, with other cards face down.
+Top middle: A paper pinwheel on a stick spinning in the breeze, its blades blurred slightly with curved motion lines.
+Top right: The view through a car windshield on a rainy day, the wiper blade halfway through its sweep, the cleared part showing the road clearly.
+Middle left: A child pushing a wooden crate across a floor so that it shoves a second crate ahead of it.
+Center: A hillside landscape where the left half of the sky holds a setting sun and the right half a crescent moon and a few stars.
+Middle right: A sequence of a tadpole gradually becoming a frog, shown in four stages in a gentle arc across a pond lily pad.
+Bottom left: An ink brush held by a hand, drawing a single long flowing curved line across a sheet of paper, the wet stroke still glistening.
+Bottom middle: A child's hand holding a wooden yo-yo string, the yo-yo dropping toward the floor with a faint trail.
+Bottom right: A hand shaking a small tin piggy bank from side to side, with short motion lines showing the quick movement.
+
+
+=== 시트 6 (9장 움직임 이름 · 10장 화면 반응과 모양) ===
+칸 순서: 1.펄스 / 2.플로트 / 3.위글 / 4.오빗 / 5.리플 / 6.패럴랙스 / 7.메가 메뉴 / 8.드롭다운 / 9.고정 헤더
+
+Using the attached reference images for style, create ONE image that is a 3 × 3 grid of nine separate illustrations, like a sheet of engraved book plates. Every cell has the same size and is separated by wide plain white gutters so each illustration can be cut out cleanly. Each illustration is its own vignette with its own subject; nothing crosses into another cell. No numbers, captions, labels, grid lines or borders anywhere.
+
+Style for every illustration: black-ink engraving like a plate from a 19th-century encyclopedia or storybook. Fine parallel hatching and cross-hatching for shading, light stippling, crisp confident outlines. Monochrome only: pure black lines on a pure white background. No color, no gray wash, no paper texture. Realistic, gentle and friendly for children, not cartoonish. Absolutely no text, letters or numbers.
+
+Cells, read left to right, top to bottom:
+Top left: A kindly doctor holding a stethoscope to the chest of a calm child sitting on an examination table.
+Top middle: A hot-air balloon with a woven basket drifting calmly above rolling fields and a few small clouds.
+Top right: A happy puppy sitting on a doormat, its tail wagging, drawn with a few soft curved motion lines.
+Middle left: A brass orrery on a desk, small planet spheres on curved arms circling a larger central sphere.
+Center: A pebble dropping into a still pond, concentric ripples spreading out across the water around a lily pad.
+Middle right: The view from inside a train compartment through the window: a wooden fence close by, rolling hills behind, and distant mountains beyond.
+Bottom left: A large folded paper map spread open across a table, showing many small districts, rivers and houses drawn as tiny pictures, with no lettering.
+Bottom middle: A hand pulling the cord of a roller window blind, the blind halfway down over a sunny window.
+Bottom right: A wooden clipboard with its metal clip firmly holding a thick stack of papers, the top few pages lifted as if being leafed through.
+
+
+=== 시트 7 (10장 화면 반응과 모양) ===
+칸 순서: 1.숨는 헤더 / 2.사이드 서랍 / 3.브레드크럼 / 4.검색 펼치기 / 5.아이콘 메뉴 / 6.진행 표시 헤더 / 7.컬랩싱 헤더 / 8.햄버거 메뉴 / 9.호버 리프트
+
+Using the attached reference images for style, create ONE image that is a 3 × 3 grid of nine separate illustrations, like a sheet of engraved book plates. Every cell has the same size and is separated by wide plain white gutters so each illustration can be cut out cleanly. Each illustration is its own vignette with its own subject; nothing crosses into another cell. No numbers, captions, labels, grid lines or borders anywhere.
+
+Style for every illustration: black-ink engraving like a plate from a 19th-century encyclopedia or storybook. Fine parallel hatching and cross-hatching for shading, light stippling, crisp confident outlines. Monochrome only: pure black lines on a pure white background. No color, no gray wash, no paper texture. Realistic, gentle and friendly for children, not cartoonish. Absolutely no text, letters or numbers.
+
+Cells, read left to right, top to bottom:
+Top left: A tortoise on a garden path with its head half-withdrawn into its shell, legs tucked in.
+Top middle: A narrow pull-out spice rack being drawn out sideways from a gap beside a kitchen cupboard, small jars lined up on its shelves.
+Top right: A winding forest path with a trail of small breadcrumbs scattered along it, leading back between the trees.
+Middle left: A folding hand fan with painted plum blossoms, held half open.
+Center: A row of small enamel signs mounted on a corridor wall, each showing a simple pictogram: a cup, a bed, a heart and a bell, with no lettering.
+Middle right: A thick closed book lying on a table with a silk ribbon bookmark hanging out about two-thirds of the way through its pages.
+Bottom left: A brass collapsible spyglass on a table, shown with its sections partly pushed together, beside a fully extended one.
+Bottom middle: A folded menu card standing on a café table next to a small plate holding a hamburger.
+Bottom right: A hand with one finger tipping a single book up out of a neat row on a bookshelf, the book slightly raised above its neighbors.
+
+
+=== 시트 8 (10장 화면 반응과 모양) ===
+칸 순서: 1.프레스 스테이트 / 2.마이크로 인터랙션 / 3.스테이트 트랜지션 / 4.엘리베이션 / 5.3D 틸트 / 6.옵티미스틱 UI / 7.셰어드 엘리먼트 / 8.레이아웃 애니메이션 / 9.스켈레톤
+
+Using the attached reference images for style, create ONE image that is a 3 × 3 grid of nine separate illustrations, like a sheet of engraved book plates. Every cell has the same size and is separated by wide plain white gutters so each illustration can be cut out cleanly. Each illustration is its own vignette with its own subject; nothing crosses into another cell. No numbers, captions, labels, grid lines or borders anywhere.
+
+Style for every illustration: black-ink engraving like a plate from a 19th-century encyclopedia or storybook. Fine parallel hatching and cross-hatching for shading, light stippling, crisp confident outlines. Monochrome only: pure black lines on a pure white background. No color, no gray wash, no paper texture. Realistic, gentle and friendly for children, not cartoonish. Absolutely no text, letters or numbers.
+
+Cells, read left to right, top to bottom:
+Top left: A finger pressing a round brass button on an old elevator panel; the buttons have no numbers.
+Top middle: Two smiling children giving each other a high five in a schoolyard, their palms meeting in the middle.
+Top right: An old cast-iron traffic light on a street corner with its middle lamp lit and soft glow around it.
+Middle left: Three paper cards on a desk, propped at three different heights on small wooden blocks, each casting a progressively larger and softer shadow.
+Center: A hand tilting a round wooden tray with a single glass marble rolling across it.
+Middle right: A cheerful waiter in an apron setting down a glass of water on a café table for a child who is still pointing at the menu.
+Bottom left: A hand lifting a small photograph of a sailboat out of an open photo album toward a large empty picture frame hanging on the wall.
+Bottom middle: Children in a classroom each carrying a small wooden chair to a new spot, rearranging a circle of seats.
+Bottom right: The timber frame of a small house under construction, its wooden beams and roof rafters standing against the sky.
+
+
+=== 시트 9 (10장 화면 반응과 모양) ===
+칸 순서: 1.스크롤 트리거 / 2.스크롤 스냅 / 3.카드 / 4.캐러셀 / 5.아코디언 / 6.토스트 알림 / 7.툴팁 / 8.로딩 스피너 / 9.플로팅 버튼
+
+Using the attached reference images for style, create ONE image that is a 3 × 3 grid of nine separate illustrations, like a sheet of engraved book plates. Every cell has the same size and is separated by wide plain white gutters so each illustration can be cut out cleanly. Each illustration is its own vignette with its own subject; nothing crosses into another cell. No numbers, captions, labels, grid lines or borders anywhere.
+
+Style for every illustration: black-ink engraving like a plate from a 19th-century encyclopedia or storybook. Fine parallel hatching and cross-hatching for shading, light stippling, crisp confident outlines. Monochrome only: pure black lines on a pure white background. No color, no gray wash, no paper texture. Realistic, gentle and friendly for children, not cartoonish. Absolutely no text, letters or numbers.
+
+Cells, read left to right, top to bottom:
+Top left: A child walking up to a shop entrance as its glass automatic doors slide open.
+Top middle: A horseshoe magnet on a table with several paper clips leaping toward it and clinging to its poles.
+Top right: A fan of blank recipe cards spread on a kitchen table, each with a small drawing of a dish at the top and only faint lines below.
+Middle left: An old-fashioned carousel with carved wooden horses on poles under a striped canopy, turning gently.
+Center: A button accordion instrument with its bellows stretched open in wide folds, resting on a wooden chair.
+Middle right: A chrome toaster on a kitchen counter with two slices of bread just popping up out of its slots.
+Bottom left: A small paper tag tied with string to the handle of a ceramic teapot; the tag is blank.
+Bottom middle: A wooden spinning top whirling on a wooden floor, slightly blurred with curved motion lines.
+Bottom right: A round striped life buoy floating on calm water beside the edge of a swimming pool.
+
+
+=== 고치기 프롬프트 (칸에 글자나 숫자가 들어갔을 때) ===
+
+Redraw the same 3 × 3 sheet with exactly the same nine subjects and the same engraving style, but remove every letter, number, label and scribble that looks like writing. Keep pure black lines on pure white, with wide white gutters between cells.
