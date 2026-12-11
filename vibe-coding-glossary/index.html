@@ -371,9 +371,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .live *{box-sizing:border-box}
 .live-bar{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font:.82rem/1.5 var(--display);color:#6a5c45}
 .live-bar button{font:600 .85rem/1.5 var(--display);color:var(--red);text-decoration:underline;text-underline-offset:4px;min-height:30px}
-.codeview{height:clamp(130px,17vh,193px);margin:0;overflow:auto;background:#f8f1df;border:1px solid #b9a986;border-left:3px solid var(--red);padding:10px 12px;font:500 .8rem/1.6 ui-monospace,Consolas,"D2Coding",monospace;color:#2d2a22;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:0}
+.codeview{height:clamp(130px,17vh,193px);margin:0;overflow:auto;background:#f8f1df;border:1px solid #b9a986;border-left:3px solid var(--red);padding:10px 12px;font:500 13px/1.6 ui-monospace,Consolas,"D2Coding",monospace;color:#2d2a22;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:0}
 .related{margin-top:10px;padding-top:8px;border-top:1px dotted #a99b7c;font:.88rem/1.7 var(--display);color:#5e513e}
-.related b{color:var(--red);font-weight:700;margin-right:6px;white-space:nowrap}.related a{color:#2f3328;text-decoration:underline;text-decoration-color:#b9a986;text-underline-offset:3px;margin-right:10px;white-space:nowrap}
+.related b{color:var(--red);font-weight:700;margin-right:6px}.related a{color:#2f3328;text-decoration:underline;text-decoration-color:#b9a986;text-underline-offset:3px;margin-right:10px;white-space:nowrap}
 /* 공통 부품 */
 .lv .tx{font:700 clamp(24px,3.2vw,34px)/1.2 var(--display);letter-spacing:-.02em;color:#f7eacd;white-space:nowrap}
 .lv .tx span{display:inline-block;white-space:pre}
@@ -381,7 +381,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .lv .dot{position:absolute;top:calc(50% - 11px);left:8%;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8d8,#f0cb83 45%,#b68044)}
 .lv .dot.b{background:radial-gradient(circle at 35% 35%,#fff,#d1b6e2 45%,#79618e)}
 .lv .box{width:70px;height:52px;border-radius:8px;background:linear-gradient(135deg,#f6d999,#d9a85b);box-shadow:0 4px 10px #0005}
-.lv .lbl{position:absolute;left:10px;bottom:6px;font:600 11px/1 var(--display);color:#cbbd98;letter-spacing:.02em}
+.lv .lbl{position:absolute;left:10px;bottom:6px;font:600 12.5px/1 var(--display);color:#d6c9a6;letter-spacing:.02em}
 .lv .scr{position:relative;width:min(84%,330px);height:80%;background:#f6efdc;border-radius:7px;overflow:hidden;color:#2d2a22;box-shadow:0 6px 16px #0006;font:600 11px/1.2 var(--display)}
 .lv .scr .hd{height:22px;background:#2f3d33;display:flex;align-items:center;gap:10px;padding:0 9px;color:#f6efdc;font-size:10px}
 .lv .ln{height:6px;border-radius:3px;background:#cfc3a6;margin:7px 10px}
@@ -391,13 +391,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @keyframes lv-go{0%,8%{left:8%}62%,100%{left:calc(92% - 22px)}}
 .lv .go{animation:lv-go 2.6s infinite}
 
+.related b{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.live *,.live *:before,.live *:after{animation-iteration-count:1!important}}
+
 @keyframes k1{0%{transform:scale(2.4) rotate(-8deg);opacity:0}25%,100%{transform:none;opacity:1}}@keyframes k2{0%,25%{transform:translateX(120px);opacity:0}50%{transform:translateX(-8px);opacity:1}60%,100%{transform:none}}.lv .k1{animation:k1 3s infinite cubic-bezier(.3,1.4,.5,1)}.lv .k2{animation:k2 3s infinite ease-out;color:#f0cb83}
 .lv .caret{display:inline-block;width:3px;height:1em;background:#f0cb83;margin-left:3px;vertical-align:-3px;animation:blink .8s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 @keyframes mr{0%{transform:translateY(110%)}35%,100%{transform:none}}.lv .mr{animation:mr 2.6s infinite cubic-bezier(.2,.8,.3,1)}
 @keyframes st{0%{opacity:0;transform:translateY(14px)}12%,100%{opacity:1;transform:none}}.lv .st span{animation:st 3s infinite both;animation-delay:calc(var(--i)*.1s)}
 @keyframes bl{0%{filter:blur(14px);opacity:0}40%,100%{filter:none;opacity:1}}.lv .bl{animation:bl 3s infinite ease-out}
 @keyframes sh{0%{background-position:120% 0}50%,100%{background-position:-20% 0}}.lv .sh{background:linear-gradient(100deg,#d9a85b 40%,#fff9e6 50%,#d9a85b 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 2.6s infinite linear}
-.lv .gl{position:relative}.lv .gl:before,.lv .gl:after{content:attr(data-t);position:absolute;inset:0;opacity:0}.lv .gl:before{color:#ff5a5a;animation:g1 2.4s infinite steps(1)}.lv .gl:after{color:#5ab4ff;animation:g2 2.4s infinite steps(1)}@keyframes g1{80%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(0 0 55% 0)}86%{opacity:.8;transform:translate(3px,-1px);clip-path:inset(40% 0 0 0)}92%{opacity:0}}@keyframes g2{80%{opacity:.8;transform:translate(3px,0);clip-path:inset(50% 0 10% 0)}86%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(0 0 60% 0)}92%{opacity:0}}@keyframes gj{80%{transform:translateX(-2px)}83%{transform:translateX(2px)}86%{transform:translateX(-1px)}89%{transform:none}}.lv .gl{animation:gj 2.4s infinite steps(1)}
+.lv .gl{position:relative}.lv .gl:before,.lv .gl:after{content:attr(data-t);position:absolute;inset:0;opacity:0}.lv .gl:before{color:#e98b7a;animation:g1 4s infinite ease-in-out}.lv .gl:after{color:#8fb8d8;animation:g2 4s infinite ease-in-out}@keyframes g1{0%,74%,94%,100%{opacity:0;transform:none}80%,88%{opacity:.55;transform:translate(-2px,0);clip-path:inset(0 0 55% 0)}}@keyframes g2{0%,74%,94%,100%{opacity:0;transform:none}80%,88%{opacity:.55;transform:translate(2px,0);clip-path:inset(50% 0 0 0)}}
 .lv .sf{display:flex;gap:6px}.lv .sf b{display:inline-flex;width:46px;height:58px;align-items:center;justify-content:center;background:#151915;border-radius:5px;font:700 30px/1 var(--display);color:#f6efdc;position:relative;box-shadow:inset 0 -1px #000,0 3px 6px #0006}.lv .sf b:after{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid #000}
 @keyframes tk{0%{letter-spacing:.9em;opacity:0}55%,100%{letter-spacing:-.02em;opacity:1}}.lv .tk{animation:tk 3.2s infinite cubic-bezier(.2,.7,.3,1)}
 @keyframes wv{0%,100%{transform:none}50%{transform:translateY(-9px)}}.lv .wv span{animation:wv 1.2s infinite ease-in-out;animation-delay:calc(var(--i)*.08s)}
@@ -501,8 +504,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .lv .cr2{display:flex;align-items:center;gap:10px;width:94%}.lv .cr2 pre{flex:1.3;margin:0;padding:8px;border-radius:6px;background:#1c241e;color:#d9f0c6;font:500 11px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow:hidden}.lv .cr2>b{color:#f0cb83}.lv .cr2 .res{flex:1;min-height:80px;padding:8px;border-radius:6px;background:#fff;color:#2d2a22;font:13px/1.4 var(--sans)}.lv .cr2 .res h1{margin:0 0 4px;font:800 17px/1.2 var(--display)}.lv .cr2 .res p{margin:0}
 .lv .cr2{display:flex;align-items:center;gap:10px;width:94%}.lv .cr2 pre{flex:1.3;margin:0;padding:8px;border-radius:6px;background:#1c241e;color:#d9f0c6;font:500 11px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow:hidden}.lv .cr2>b{color:#f0cb83}.lv .cr2 .res{flex:1;min-height:80px;padding:8px;border-radius:6px;background:#fff;color:#2d2a22;font:13px/1.4 var(--sans)}.lv .cr2 .res h1{margin:0 0 4px;font:800 17px/1.2 var(--display)}.lv .cr2 .res p{margin:0}.lv .lp span{display:inline-block;animation:lp 3s infinite both}.lv .lp span:nth-child(2){animation-delay:.2s}.lv .lp span:nth-child(3){animation-delay:.4s}.lv .lp span:nth-child(4){animation-delay:.6s}.lv .lp span:nth-child(5){animation-delay:.8s}@keyframes lp{0%{opacity:0;transform:scale(0)}12%,100%{opacity:1;transform:none}}
 .lv .cr2{display:flex;align-items:center;gap:10px;width:94%}.lv .cr2 pre{flex:1.3;margin:0;padding:8px;border-radius:6px;background:#1c241e;color:#d9f0c6;font:500 11px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow:hidden}.lv .cr2>b{color:#f0cb83}.lv .cr2 .res{flex:1;min-height:80px;padding:8px;border-radius:6px;background:#fff;color:#2d2a22;font:13px/1.4 var(--sans)}.lv .cr2 .res h1{margin:0 0 4px;font:800 17px/1.2 var(--display)}.lv .cr2 .res p{margin:0}
-.chapter-list .part{font:italic 600 .86rem/1 var(--display);color:var(--red);letter-spacing:.06em;padding:9px 0 3px;border:0!important}
-.chapter-list.compact .chapter-link{padding:4px 0;min-height:44px;align-items:center}.chapter-list.compact small{display:inline;margin-left:8px;font-size:.8rem}
+.chapter-list .part{font:italic 600 .86rem/1 var(--display);color:var(--red);letter-spacing:.06em;padding:6px 0 2px;border:0!important}
+.chapter-list.compact .chapter-link{padding:3px 0;min-height:40px;align-items:center}.chapter-list.compact small{display:inline;margin-left:8px;font-size:.8rem}
 .chapter-list.compact strong{font-size:1.02rem}
 .term-list.many{columns:2;column-gap:22px}.term-list.many li{break-inside:avoid}.term-list.many .term-link{font-size:.9rem;padding:2px 0}
 #galleryDialog{width:min(980px,calc(100% - 24px))}
@@ -1340,7 +1343,7 @@ const entries = [
     "chapter": 3,
     "name": "다크 모드",
     "en": "Dark Mode",
-    "meaning": "화면 바탕은 어둡게, 글자는 밝게 바꾸어 보여 주는 방식이에요. 어두운 곳에서 눈이 덜 부셔요.",
+    "meaning": "화면 바탕은 어둡게, 글자는 밝게 바꾼 화면이에요. 어두운 곳에서 눈이 덜 부셔요.",
     "analogy": "밤에 큰 전등을 끄고 작은 스탠드만 켜 두면 눈이 편하잖아요. 다크 모드도 화면을 그렇게 바꿔요.",
     "example": "밤에 태블릿으로 그림책을 볼 때, 바탕을 검게 바꾸는 버튼을 넣어요.",
     "clues": [
@@ -1382,7 +1385,7 @@ const entries = [
     "chapter": 4,
     "name": "고정 헤더",
     "en": "Sticky Header",
-    "meaning": "화면을 아래로 내려도 맨 위 메뉴 줄이 사라지지 않고 늘 위에 붙어 있는 방식이에요.",
+    "meaning": "화면을 아래로 내려도 사라지지 않고 늘 맨 위에 붙어 있는 메뉴 줄이에요.",
     "analogy": "클립보드 집게는 종이를 넘겨도 늘 맨 위에서 종이를 꽉 잡고 있어요. 고정 헤더도 늘 위에 있어요.",
     "example": "긴 놀이 설명을 읽다가도 언제든 ‘처음으로’ 단추를 누를 수 있게 해요.",
     "clues": [
@@ -1396,7 +1399,7 @@ const entries = [
     "chapter": 4,
     "name": "숨는 헤더",
     "en": "Hide on Scroll",
-    "meaning": "아래로 내릴 때는 위쪽 메뉴가 쏙 숨어서 화면을 넓게 쓰고, 위로 올리면 다시 나타나는 방식이에요.",
+    "meaning": "아래로 내리면 쏙 숨어서 화면을 넓혀 주고, 위로 올리면 다시 나오는 메뉴 줄이에요.",
     "analogy": "거북이는 놀라면 머리를 등딱지 속으로 쏙 넣었다가, 괜찮으면 다시 내밀어요. 숨는 헤더도 쏙 숨었다 나와요.",
     "example": "휴대폰에서 긴 글을 읽을 때 메뉴가 숨어서 글이 넓게 보이게 해요.",
     "clues": [
@@ -1410,7 +1413,7 @@ const entries = [
     "chapter": 4,
     "name": "사이드 서랍",
     "en": "Side Drawer",
-    "meaning": "단추를 누르면 화면 옆에서 메뉴 판이 서랍처럼 미끄러져 나오는 방식이에요. 뒤 화면은 살짝 어두워져요.",
+    "meaning": "단추를 누르면 화면 옆에서 서랍처럼 미끄러져 나오는 메뉴 판이에요. 뒤 화면은 살짝 어두워져요.",
     "analogy": "찬장 옆 좁은 틈에 숨은 양념 서랍을 당기면 옆으로 쭉 빠져나와요. 사이드 서랍도 옆에서 쭉 나와요.",
     "example": "휴대폰 화면에서 메뉴를 왼쪽에서 꺼내 쓰게 해요.",
     "clues": [
@@ -1438,7 +1441,7 @@ const entries = [
     "chapter": 4,
     "name": "검색 펼치기",
     "en": "Expandable Search",
-    "meaning": "평소에는 돋보기 아이콘만 있다가, 누르면 옆으로 입력창이 쭉 펼쳐지는 검색 방식이에요.",
+    "meaning": "평소에는 돋보기 아이콘만 있다가, 누르면 옆으로 입력창이 쭉 펼쳐지는 검색창이에요.",
     "analogy": "접이식 부채는 접어 두면 작지만, 펴면 넓게 펼쳐져요. 검색 펼치기도 누르면 넓게 펼쳐져요.",
     "example": "좁은 위쪽 메뉴에 돋보기만 두고, 누르면 검색창이 펼쳐지게 해요.",
     "clues": [
@@ -1466,7 +1469,7 @@ const entries = [
     "chapter": 4,
     "name": "진행 표시 헤더",
     "en": "Progress Header",
-    "meaning": "글을 얼마나 읽었는지 맨 위 가는 막대가 왼쪽부터 차오르며 보여 주는 방식이에요.",
+    "meaning": "글을 얼마나 읽었는지 보여 주는 맨 위 가는 막대예요. 읽을수록 왼쪽부터 차올라요.",
     "analogy": "책에 꽂아 둔 책갈피 끈을 보면 얼마나 읽었는지 알 수 있어요. 진행 표시 헤더는 그걸 막대로 보여 줘요.",
     "example": "긴 독서 자료를 읽을 때 남은 양을 막대로 보여 줘요.",
     "clues": [
@@ -1480,7 +1483,7 @@ const entries = [
     "chapter": 4,
     "name": "컬랩싱 헤더",
     "en": "Collapsing Header",
-    "meaning": "처음에는 크게 펼쳐져 있던 위쪽 제목 칸이, 아래로 내리면 작게 접혀서 얇은 줄이 되는 방식이에요.",
+    "meaning": "처음에는 크게 펼쳐져 있다가, 아래로 내리면 얇은 줄로 접히는 위쪽 제목 칸이에요.",
     "analogy": "쭉 뽑아 쓴 망원경을 밀어 넣으면 짧게 접혀요. 컬랩싱 헤더도 크게 있다가 작게 접혀요.",
     "example": "학급 앨범 첫 화면에 큰 사진 제목을 두고, 내리면 작은 제목 줄로 접히게 해요.",
     "clues": [
@@ -1718,7 +1721,7 @@ const entries = [
     "chapter": 4,
     "name": "토스트 알림",
     "en": "Toast Notification",
-    "meaning": "화면 아래나 위에 작은 알림 상자가 잠깐 떴다가 저절로 사라지는 방식이에요. 하던 일을 막지 않아요.",
+    "meaning": "화면 아래나 위에 잠깐 떴다가 저절로 사라지는 작은 알림 상자예요. 하던 일을 막지 않아요.",
     "analogy": "토스터에서 빵이 ‘톡’ 하고 올라왔다가 금방 꺼내지죠. 토스트 알림도 톡 떴다가 금방 사라져요.",
     "example": "‘저장했어요’를 화면 아래에 2초 동안 보여 주고 사라지게 해요.",
     "clues": [
@@ -2530,7 +2533,7 @@ const entries = [
     "chapter": 9,
     "name": "리니어",
     "en": "Linear",
-    "meaning": "처음부터 끝까지 똑같은 빠르기로 움직이는 방식이에요. 기계처럼 일정한 느낌이 나요.",
+    "meaning": "처음부터 끝까지 빠르기가 똑같은 움직임이에요. 기계처럼 일정한 느낌이 나요.",
     "analogy": "에스컬레이터는 타는 순간부터 내릴 때까지 늘 같은 빠르기로 움직여요. 리니어도 빠르기가 변하지 않아요.",
     "example": "시계 초침이나 계속 흐르는 배경 구름처럼 일정하게 움직여야 할 때 써요.",
     "clues": [
@@ -2656,7 +2659,7 @@ const entries = [
     "chapter": 9,
     "name": "스텝",
     "en": "Steps",
-    "meaning": "부드럽게 이어지지 않고 정해진 칸 수만큼 뚝뚝 끊어서 움직이는 방식이에요.",
+    "meaning": "부드럽게 이어지지 않고 정해진 칸 수만큼 뚝뚝 끊어 가는 움직임이에요.",
     "analogy": "시계 초침은 미끄러지지 않고 ‘똑, 딱’ 한 칸씩 건너뛰어요. 스텝도 칸을 건너뛰며 움직여요.",
     "example": "픽셀 게임 캐릭터가 걸을 때나 시계 바늘을 만들 때 써요.",
     "clues": [
@@ -3491,7 +3494,7 @@ const exercises = {
     "result": ""
   },
   "move-16": {
-    "prompt": "1쪽과 2쪽 사이를 페이드 인·아웃으로 바꿔 줘. 1쪽이 0.4초 동안 페이드 아웃되어 사라진 뒤, 2쪽이 0.4초 동안 페이드 인으로 나타나.",
+    "prompt": "1쪽과 2쪽 사이를 페이드 인·아웃으로 바꿔 줘. 1쪽이 0.4초 동안 페이드 아웃으로 사라진 뒤, 2쪽이 0.4초 동안 페이드 인으로 나타나.",
     "result": ""
   },
   "move-17": {
@@ -5525,7 +5528,7 @@ function startDemo(el){
       if(kind==='count'){const c=70,to=+node.dataset.to,p=still?1:Math.min(1,(f%c)/38);node.textContent=Math.round(to*(1-(1-p)**3));}
       f++;
     };
-    tick();if(!reduced.matches)demoTimers.push(setInterval(tick,kind==='type'?120:kind==='count'?40:60));
+    tick();if(!reduced.matches)demoTimers.push(setInterval(tick,kind==='type'?120:kind==='count'?40:kind==='flap'?80:90));
   });
 }
 function showView(fig,view){
