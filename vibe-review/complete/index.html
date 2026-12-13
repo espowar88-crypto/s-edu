@@ -632,7 +632,46 @@ loading-sample canvas{width:100%;height:auto;display:block}
 #galGrid.loaders .gal-card small{font-size:.79rem}
 #galGrid.loaders .gal-card{padding:9px 0}
 }
-</style><style>.plate-tabs{flex-wrap:wrap}.plate-tabs button{white-space:nowrap}.plate-view .loadingPanel{border:0;margin:0}</style></head>
+</style><style>.plate-tabs{flex-wrap:wrap}.plate-tabs button{white-space:nowrap}.plate-view .loadingPanel{border:0;margin:0}</style><style>.leaf-tabs{display:none}
+.contrast-note{margin:13px 0 8px;padding:12px 0;border-block:1px solid var(--rule);font-size:.96rem;line-height:1.68}
+#requests .term-say{margin-top:12px}
+#requests .term-say .prompt{font-weight:500}
+.match-meaning{display:block;color:#463923;font:400 .92rem/1.55 var(--sans);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+.thumb{display:block;position:relative;width:108px;height:65px;overflow:hidden;border-radius:3px}
+.thumb .live{display:flex;width:300px;height:180px;transform:scale(.36);transform-origin:top left;pointer-events:none}
+#results .result-link{min-width:0;overflow-wrap:anywhere}
+#results .result-link>span:first-child{min-width:0}
+.gal-tools{flex-wrap:wrap}
+#galGrid .sound-link{display:block;text-decoration:none;color:inherit}
+#galGrid .listen{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+#galGrid .listen button{font-size:.84rem}
+#galGrid .gal-card{min-width:0;overflow-wrap:anywhere}
+#galGrid.screens .paperSample{height:164px;min-height:0;overflow:hidden;padding:0;pointer-events:none;position:relative}
+#galGrid.screens .paperSample>div{width:310px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--fit,.5))}
+#galGrid .paperSample strong{display:inline;font-size:1.2rem}
+@media(max-width:700px){
+ .leaf-tabs{display:flex;align-items:center;gap:15px;border-bottom:1px solid var(--rule);margin:4px 0 10px;font:600 .9rem var(--display)}
+ .leaf-tabs :is(span,a){color:#59452c;text-decoration:none;padding:8px 1px;border-bottom:2px solid transparent}
+ .leaf-tabs span{color:var(--red);border-color:currentColor}
+ .leaf-tabs .copy{margin-left:auto;color:#573a27}
+ .termurl,.desktop-share{display:none}
+ .term-head{margin-bottom:3px}
+ .plate-tabs button{padding:8px 7px}
+ #galGrid .listen .demo-btn{padding:6px}
+ .gal-tools select{max-width:42vw}
+ #galGrid.screens .paperSample{height:132px}
+ .thumb{width:81px;height:49px}.thumb .live{transform:scale(.27)}
+}
+@media(max-width:350px){.mast .imprint span:last-child{display:none}.mast .tools{gap:6px}.leaf-tabs{gap:10px}}
+#galGrid.screens .paperSample>div{width:196px;word-break:keep-all;overflow-wrap:anywhere}
+#galGrid.screens .paperSample{font-size:1rem}
+#galGrid.screens .paperSample :is(em,b){padding:2px 4px}
+#results .thumb .live{position:absolute;top:0;left:0;display:flex;width:300px;max-width:none;min-width:300px}
+#results .thumb .inkFx{width:100%}
+#results .thumb .inkFx i,#results .thumb .inkFx b{animation-iteration-count:infinite}
+@media(max-width:700px){.leaf-tabs a,.leaf-tabs button{min-height:38px;display:inline-flex;align-items:center}}
+.search-print{width:84px;height:62px;object-fit:contain;mix-blend-mode:multiply}
+</style></head>
 <body class="is-closed">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="mast">
@@ -674,8 +713,8 @@ loading-sample canvas{width:100%;height:auto;display:block}
 <dialog id="searchDialog" aria-labelledby="dialogTitle">
   <header><h2 id="dialogTitle">용어 찾기</h2><button id="closeSearch" aria-label="찾기 창 닫기">닫기</button></header>
   <div class="lookup">
-    <label for="query">이름, 초성, 비유나 링크로 찾기</label>
-    <input id="query" type="search" name="query" placeholder="레시피, 슈웅, ㅌㅈㄱ, ease…" autocomplete="off">
+    <label for="query">평소 쓰는 말, 이름, 초성이나 링크로 찾기</label>
+    <input id="query" type="search" name="query" placeholder="버튼 누르면 물결, 딩동, ㅌㅈㄱ…" autocomplete="off">
     <div class="lookup-filters"><label>분야 <select id="filter"><option value="">전체</option><option value="fresh">새로 실은 말 69개</option></select></label><label>정렬 <select id="sort"><option value="book">책 순서</option><option value="name">가나다순</option></select></label></div>
     <p id="count" role="status"></p><div id="results"></div>
   </div>
@@ -913,7 +952,7 @@ function contentsPages(){
     const id='chapter-'+ch.key;
     return (parts[i]?'<li class="part" aria-hidden="true">'+parts[i]+'</li>':'')+'<li>'+makeLink(id,'<span class="roman">'+roman[i]+'</span><span><strong>'+chapterNames[i]+'</strong><small>'+ch.topic+'</small></span>'+lead+'<span class="pg">'+pageNumber(id,'right')+'</span>','chapter-link')+'</li>';
   }).join('');
-  let extra='<button class="text-link" data-action="loaders">로딩 도감 12가지</button><button class="text-link" data-action="fresh">새로 실은 말 69개</button>'+makeLink('index-1','가나다순 찾아보기','text-link')+'<button class="text-link" data-action="gallery">움직임 도감</button>'+'<button class="text-link" data-action="random">아무 쪽 펼치기</button>';
+  let extra='<button class="text-link" data-action="loaders">로딩 도감 12가지</button><button class="text-link" data-action="fresh">새로 실은 말 69개</button>'+makeLink('index-1','가나다순 찾아보기','text-link')+'<button class="text-link" data-action="gallery">움직임 도감</button><button class="text-link" data-action="gallery" data-shelf="screens">화면 구성 도감</button><button class="text-link" data-action="gallery" data-shelf="sounds">효과음 도감</button><button class="text-link" data-action="gallery" data-shelf="design">디자인 도감</button>'+'<button class="text-link" data-action="random">아무 쪽 펼치기</button>';
   if(byId.has(resume))extra+=makeLink(resume,'<span>이어 읽기</span> · '+escapeText(byId.get(resume).name),'text-link resume-link');
   $('right').innerHTML=run('바이브코딩 용어사전','Contents')+rectTitle('Table of Contents','차례')+'<ol class="chapter-list compact">'+list+'</ol><div class="contents-extra">'+extra+'</div>'+footer('i');
 }
@@ -1125,7 +1164,7 @@ function plateFigure(e){
   if(loaderById.has(e.id))views.push(['loader','로딩 예시',loaderPanel(e),loaderById.get(e.id).kind])
   if(demos[e.id])views.push(['live','화면 예시','<div class="live lv" data-demo="'+e.id+'" role="img" aria-label="'+escapeText(e.name)+' 화면 예시"></div>','<span class="live-bar"><span>움직이는 화면 예시예요.</span><button data-action="replay">다시 보기</button></span>']);
   if(codes[e.id])views.push(['code','코드','<pre class="codeview"><code>'+escapeText(codes[e.id])+'</code></pre>','이 말을 코드로 쓰면 이런 느낌이에요.']);
-  const first=loaderById.has(e.id)&&!sheetIndex.has(e.id)?'loader':'art';
+  const first='art';
   const tabs=views.length>1?'<div class="plate-tabs" role="tablist">'+views.map(v=>'<button role="tab" data-view="'+v[0]+'" aria-selected="'+(v[0]===first)+'">'+v[1]+'</button>').join('')+'</div>':'';
   return '<figure class="plate" data-first="'+first+'">'+tabs+views.map(v=>'<div class="plate-view" data-view="'+v[0]+'"'+(v[0]===first?'':' hidden')+'>'+v[2]+'</div>').join('')+
     '<figcaption class="reveal-caption">'+views.find(v=>v[0]===first)[3]+'</figcaption></figure>';
@@ -1135,7 +1174,7 @@ function relatedLine(e){
   return '<p class="related"><b>함께 보면 좋은 말</b>'+r.map(id=>makeLink(id,escapeText(byId.get(id).name),'')).join('')+'</p>';
 }
 function stopDemos(){demoTimers.forEach(t=>clearInterval(t));demoTimers=[];}
-function startDemo(el){
+function startDemo(el,timers=demoTimers){
   if(!el)return;const id=el.dataset.demo;el.innerHTML=demos[id];
   el.querySelectorAll('[data-js]').forEach(node=>{
     const kind=node.dataset.js,text=node.dataset.text||'',pool='가나다라마바사아자차카타파하';let f=0;
@@ -1150,7 +1189,7 @@ function startDemo(el){
       if(kind==='count'){const c=70,to=+node.dataset.to,p=still?1:Math.min(1,(f%c)/38);node.textContent=Math.round(to*(1-(1-p)**3));}
       f++;
     };
-    tick();if(!reduced.matches)demoTimers.push(setInterval(tick,kind==='type'?120:kind==='count'?40:kind==='flap'?80:90));
+    tick();if(!reduced.matches)timers.push(setInterval(tick,kind==='type'?120:kind==='count'?40:kind==='flap'?80:90));
   });
 }
 function showView(fig,view){
@@ -1158,6 +1197,7 @@ function showView(fig,view){
   fig.querySelectorAll('.plate-tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===view)));
   fig.querySelectorAll('.plate-view').forEach(v=>v.hidden=v.dataset.view!==view);
   const e=spreads[current]?.entry,cap=fig.querySelector('figcaption');
+  if(e){chosenViews.set(e.id,view);if(loaderById.has(e.id))$('requests').innerHTML=practice(e,view)}
   if(e&&cap)cap.innerHTML=view==='example'?escapeText(e.name)+' 화면 예시':view==='loader'?loaderById.get(e.id).kind:view==='art'?escapeText(captions[e.id]):view==='live'?'<span class="live-bar"><span>움직이는 화면 예시예요.</span><button data-action="replay">다시 보기</button></span>':'이 말을 코드로 쓰면 이런 느낌이에요.';
   const frame=fig.querySelector('loading-sample canvas')
   if(frame){
@@ -1258,24 +1298,55 @@ function listenPanel(e){if(e.sound===undefined)return ''
 return '<div class="listen"><button class="demo-btn" data-listen="'+e.sound+'">▷ '+e.name+' 듣기</button><button class="copy" data-stop>멈추기</button></div>'}
 document.addEventListener('click',event=>{let b=event.target.closest('[data-listen]');if(b)hear(b);if(event.target.closest('[data-stop]'))stopSound()})
 
+const contrasts=[
+ ['ui-10','popover','모달은 닫을 때까지 뒤 화면을 쓸 수 없어요. 팝오버는 누른 버튼 곁에 설명이나 메뉴를 펼칠 때 써요.'],
+ ['pattern-27','snackbar','저장이 끝났다고 잠시 알려 줄 때는 토스트, ‘실행 취소’까지 제공하고 싶을 때는 스낵바가 잘 맞아요.'],
+ ['pattern-21','kinetic-7','스켈레톤은 내용이 들어갈 자리를 잡아 두는 틀이에요. 그 위로 빛이 스치게 하는 효과가 시머예요. 둘을 함께 써도 돼요.'],
+ ['scale','move-19','버튼 하나를 작게 누르는 느낌은 스케일로, 지도에서 특정 지역을 더 가까이 보는 느낌은 줌으로 표현해요.'],
+ ['move-6','move-5','바운스는 공이 바닥에 부딪혀 튀는 느낌이에요. 스프링은 용수철처럼 목표 지점으로 되돌아오는 느낌이에요.'],
+ ['progress-bar','loading-bar','파일 전송량처럼 얼마나 끝났는지 알 때는 진행 바를 채워요. 언제 끝날지 모르면 로딩 바 안에서 짧은 선을 움직여 보세요.'],
+ ['move-16','move-24','한 장면이 어두워지며 사라지면 페이드 아웃이에요. 그 장면이 사라지는 동안 다음 장면을 겹쳐 띄우면 크로스페이드예요.']
+]
+function compareNote(e){
+ const pair=contrasts.find(([a,b])=>a===e.id||b===e.id)
+ if(!pair)return ''
+ const other=pair[0]===e.id?pair[1]:pair[0]
+ return '<section class="contrast-note"><h3 class="small-head">'+'어떻게 다를까요?　'+makeLink(other,escapeText(byId.get(other).name),'text-link')+'</h3><p>'+pair[2]+'</p></section>'
+}
+function pageTabs(e,right){
+ return '<nav class="leaf-tabs" aria-label="용어 안에서 이동">'+['뜻풀이','요청문'].map((t,i)=>Boolean(i)===right?'<span aria-current="page">'+t+'</span>':makeLink(e.id,t,'',i?'right':'left')).join('')+'<button class="copy" data-action="share">링크 복사</button></nav>'
+}
+function practice(e,view){
+ const x=exercises[e.id],loader=loaderById.has(e.id)
+ let items=[['prompt',loader?'로딩 효과 요청문':'용어를 넣은 요청문']]
+ if(x.more)items.push(['more',loader?'일반 요청문':'다른 예시'])
+ if(loader&&view!=='loader')items.reverse()
+ return items.map(([key,label],i)=>'<section class="'+(i?'term-say':'prompt-box')+'"><h3 class="example-label">'+label+'</h3><p class="prompt">'+markTerm(x[key],e.name)+'</p><button class="copy" data-action="copy" data-field="'+key+'" aria-label="'+label+' 복사">요청문 복사</button></section>').join('')
+}
+const chosenViews=new Map()
+function chooseView(e,v){
+ if(!e||!v)return
+ const fig=document.querySelector('#left .plate')
+ if(fig?.querySelector('.plate-view[data-view="'+v+'"]'))showView(fig,v)
+}
+
 function entryPages(e){
   const x=exercises[e.id],ch=e.chapter,n=pageNumber(e.id),title=escapeText(e.name);
   const mark='<button class="mark" data-action="mark" aria-label="'+bookmarkLabel(e)+'" title="'+bookmarkLabel(e)+'" aria-pressed="'+marks.has(e.id)+'"></button>';
   $('left').innerHTML=mark+run('제'+(ch+1)+'장 · '+chapterNames[ch],'Lexicon')+
     '<div class="term-head"><h2 class="focus-title '+(e.name.length>6?'long':'')+'" tabindex="-1">'+title+'</h2><p class="gloss" lang="en">'+escapeText(e.en)+'</p></div>'+
-    '<p class="definition">'+escapeText(e.meaning)+'</p>'+plateFigure(e)+listenPanel(e)+
+    pageTabs(e,false)+'<p class="definition">'+escapeText(e.meaning)+'</p>'+plateFigure(e)+listenPanel(e)+
     '<section class="analogy"><h3 class="small-head">생활 속 비유</h3><p>'+escapeText(e.analogy)+'</p></section>'+
     (e.plate||e.preview?'':'<section class="usage"><h3 class="small-head">이럴 때 써요</h3><p>'+escapeText(e.example)+'</p></section>')+
-    relatedLine(e)+'<button class="copy termurl" data-action="share">이 용어 링크 복사</button>'+makeLink(e.id,'요청문 보기','text-link mobile-practice','right')+footer(n);
+    compareNote(e)+relatedLine(e)+'<button class="copy termurl" data-action="share">이 용어 링크 복사</button>'+footer(n);
   const code=/^\s*(?:<|[.#][\w-]+\s*\{|(?:const|let|function|document)\b)/.test(x.result);
   const result=!x.result?'':'<section class="sample-sheet"><h3 class="example-label">결과 예시</h3><p class="sample'+(code?' code':'')+'">'+escapeText(x.result)+'</p></section>';
   const demo=chapters[ch].key==='motion'?'<figure class="motion-study"><canvas id="stage" width="620" height="194" role="img"></canvas><figcaption id="demoCaption"></figcaption><button id="playDemo" class="demo-btn">움직임 재생</button></figure>':'';
   $('right').innerHTML=run(title+' · 실습','In Practice')+'<h2 class="practice-title focus-title" tabindex="-1">이렇게 부탁해요</h2>'+
-    '<section class="prompt-box"><h3 class="example-label">'+(loaderById.has(e.id)?'로딩 효과 요청문':'용어를 넣은 요청문')+'</h3><p class="prompt">'+markTerm(x.prompt,e.name)+'</p><button class="copy" data-action="copy">요청문 복사</button></section>'+
-    (x.more?'<section class="term-say"><h3 class="example-label">다른 예시</h3><p class="say">'+markTerm(x.more,e.name)+'</p></section>':'')+
+    pageTabs(e,true)+'<div id="requests">'+practice(e,chosenViews.get(e.id))+'</div><button class="copy desktop-share" data-action="share">이 용어 링크 복사</button>'+
     (e.plate||e.preview?'<section class="term-say"><h3 class="example-label">평소 쓰는 말로</h3><p class="say">'+escapeText(e.example)+'</p></section>':'')+result+demo+sketches(e.id)+footer(n+1);
   if(chapters[ch].key==='motion')setupMotion(Number(e.id.split('-')[1])-1);
-  stopDemos();const fig=document.querySelector('#spread .plate');if(fig?.dataset.first==='live')startDemo(fig.querySelector('.live'));
+  stopDemos();const fig=document.querySelector('#spread .plate');chooseView(e,chosenViews.get(e.id));
 }
 function updateMarks(e){
   const b=document.querySelector('#left .mark');if(!b)return;
@@ -1939,17 +2010,80 @@ const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const chosung=t=>[...t].map(c=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c;}).join('');
 const searchable=new Map(entries.map(e=>[e.id,normal([e.name,chosung(e.name),e.en,exercises[e.id].prompt,e.meaning,e.analogy,e.example,chapterNames[e.chapter],...e.clues].join(' '))]));
 function normal(value){return String(value).normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,'');}
+const hints=[
+ [/물결|파문|물방울|동심원|파동/,'move-33 move-29 particle-burst'],
+ [/뒤집|뒤집히|앞뒤로돌|뒤로돌려/,'move-20 kinetic-13'],
+ [/빙글|뱅글|뺑뺑|돌아가|돌고있|회전하/,'pattern-29 move-32 move-21'],
+ [/궤도|주위를돌|주변을돌|공전/,'move-32 move-21'],
+ [/옆에서|옆으로쓱|쓱밀|미끄러|슬쩍나/,'move-17 pattern-5 move-23'],
+ [/서랍|옆.*메뉴|메뉴.*옆/,'pattern-5 sidebar move-17'],
+ [/서서히|점점흐|희미|스르르|천천히사라|서서이|스르륵사라/,'move-16 move-24'],
+ [/위.*고정|상단.*붙|스크롤.*따라|내려도.*보이/,'pattern-3 navbar'],
+ [/반짝|반짝이|별빛|번쩍|반짝반짝/,'sparkle kinetic-7 outer-glow'],
+ [/딩동|띵동|링딩|띠링|띵|종소리|땡/,'chime pop'],
+ [/휙|슈웅|쉬익|슝|쌩/,'whoosh'],
+ [/종이.*넘|책.*넘기.*소리|사각사각/,'page-turn page-curl'],
+ [/두구|두둥|드르륵/,'drum-roll'],[/빠밤|빰빠|짜잔|축하음/,'fanfare'],
+ [/뿅|뽕|톡튀|통통|튕|튀어|탱탱/,'move-6 move-5 move-18 pop'],
+ [/뿅.*소리|소리.*뿅|뽁/,'pop chime'],
+ [/터지|터져|폭죽|꽃가루|팡팡|색종이/,'confetti particle-burst'],
+ [/한글자씩|한자씩|타닥|타이핑|타자치/,'kinetic-2'],
+ [/두근|심장|커졌다|숨쉬/,'move-29 move-5'],
+ [/점(세|3)개|땡땡땡/,'move-6 typing-indicator'],
+ [/답장|채팅중|말풍선.*점|입력하고/,'typing-indicator'],
+ [/뼈대|빈틀|회색.*(칸|막대|상자)/,'pattern-21 kinetic-7'],
+ [/빛.*(훑|지나|스치)|광택/,'kinetic-7 sparkle'],
+ [/흔들|덜덜|진동/,'move-28 move-31'],
+ [/스크롤.*나타|내리면.*나오|스크롤.*등장/,'scroll-reveal pattern-22'],
+ [/끌어.*놓|끌어서|드래그해서/,'drag-drop snap'],
+ [/마우스.*(올|대)|커서.*(올|대)/,'hover pattern-12'],
+ [/계속.*내리|끝없이|무한히/,'infinite-scroll'],
+ [/잠깐.*(알림|뜨)|알림.*사라/,'pattern-27 snackbar'],
+ [/아래.*올라|밑에서/,'bottom-sheet move-17'],
+ [/배경.*(느리|다르게)|입체.*스크롤/,'move-34'],
+ [/배경음.*(줄|작)|말할때.*음악/,'ducking'],
+ [/소리.*(서서히|작아)|음악.*사라/,'audio-fade'],
+ [/검색.*추천|입력.*추천/,'autocomplete'],
+ [/그림자/,'drop-shadow pattern-16'],[/오려|종이.*자른/,'paper-cut collage'],
+ [/칸.*나누|바둑판/,'visual-7 table'],[/사진.*넘기|배너.*넘기/,'pattern-25 swipe']
+]
+const searchData=entries.map(e=>({e,n:normal(e.name),en:normal(e.en),clue:normal(e.clues.join(' ')),all:searchable.get(e.id)+normal(exercises[e.id].more||'')}))
+function ranked(raw,filter){
+ const key=raw.trim().split('#').pop().split('~')[0].replace(/^[ABC]-/,'').replace(/-open$/,'')
+ const q=normal(raw).replace(/[?!.,~…]+$/g,''),direct=byId.has(key)
+ const tokens=[...new Set(raw.split(/[\s,?!]+/).map(w=>normal(w).replace(/(으로|에서|처럼|하면|되는|하는|하게|은|는|이|가|을|를|에|로|도)$/,'')).filter(w=>w.length>=2&&!/^(효과|화면|만들어|보여|넣어|해줘|싶어|있는|나오는|표시|그거|주세요)$/.test(w)))]
+ const boosts=new Map()
+ for(const [rx,ids] of hints)if(rx.test(q))ids.split(' ').forEach((id,i)=>boosts.set(id,Math.max(boosts.get(id)||0,240-i*53+(rx.source.includes('.*')?25:0))))
+ const rows=[]
+ for(const {e,n,en,clue,all} of searchData){
+ if(searchMode==='marks'&&!marks.has(e.id)||filter&&chapters[e.chapter].key!==filter&&!(filter==='fresh'&&e.preview))continue
+ let score=0
+ if(direct){if(e.id!==key)continue}
+ else if(q){
+ const exact=n===q||en===q
+ const hits=tokens.filter(t=>all.includes(t))
+ const match=all.includes(q)||n.includes(q)||en.includes(q)
+ const boost=boosts.get(e.id)||0
+ if(!match&&!boost&&(boosts.size||!hits.length||hits.length<Math.ceil(tokens.length*.6)))continue
+ score=exact?1000:boost+(n.includes(q)||en.includes(q)?155:clue.includes(q)?65:match?28:0)+hits.reduce((s,t)=>s+(n.includes(t)?35:clue.includes(t)?18:8),0)
+ }
+ rows.push({e,score})
+ }
+ return rows.sort((a,b)=>b.score-a.score||($('sort').value==='name'?a.e.name.localeCompare(b.e.name,'ko'):0)).map(x=>x.e)
+}
+let resultTimers=[]
+function clearResults(){resultTimers.forEach(clearInterval);resultTimers=[]}
 function renderSearch(){
-  const key=$('query').value.trim().split('#').pop().split('~')[0].replace(/^[ABC]-/,'').replace(/-open$/,''),query=normal($('query').value),filter=$('filter').value;
-  const rows=($('sort').value==='name'?byName:entries).filter(e=>(searchMode==='all'||marks.has(e.id))&&(!filter||chapters[e.chapter].key===filter||(filter==='fresh'&&e.preview))&&(byId.has(key)?e.id===key:(!query||searchable.get(e.id).includes(query))));
-  if(query) {
-    const rank=e=>[e.name,e.en].some(word=>normal(word)===query)?0:normal(e.name).includes(query)?1:2
-    rows.sort((a,b)=>rank(a)-rank(b))
-  }
-  $('count').textContent=rows.length+'개 용어';
-  $('results').innerHTML=rows.length?rows.map(e=>makeLink(e.id,'<span><strong>'+escapeText(e.name)+'</strong><small>'+escapeText(e.en)+' · '+chapterNames[e.chapter]+'</small></span><span class="pg">'+pageNumber(e.id)+'쪽</span>','result-link')).join(''):
-    '<p class="empty">'+(searchMode==='marks'&&!marks.size?'아직 꽂아 둔 책갈피가 없어요. 낱말이 적힌 쪽 위의 붉은 끈을 눌러 보세요.':'찾는 낱말이 없어요. 다른 낱말이나 생활 속 비유로 찾아보세요.')+'</p>';
-  $('results').scrollTop=0;
+ clearResults()
+ const raw=$('query').value.trim(),rows=ranked(raw,$('filter').value)
+ $('count').textContent=rows.length+'개 용어'
+ $('results').innerHTML=rows.length?rows.map((e,i)=>{
+ const demo=raw&&i<3&&demos[e.id]
+ const detail=raw&&i<4?'<span class="match-meaning">'+escapeText(e.meaning)+'</span>':''
+ return makeLink(e.id,'<span><strong>'+escapeText(e.name)+'</strong><small>'+escapeText(e.en)+' · '+chapterNames[e.chapter]+'</small>'+detail+'</span>'+(demo&&reduced.matches?art(e.id,'search-print'):demo?'<span class="thumb"><span class="live lv" data-demo="'+e.id+'" aria-hidden="true"></span></span>':'<span class="pg">'+pageNumber(e.id)+'쪽</span>'),'result-link')
+ }).join(''):'<p class="empty">'+(searchMode==='marks'&&!marks.size?'아직 꽂아 둔 책갈피가 없어요. 책 오른쪽 위의 붉은 끈을 눌러 보세요.':'찾는 말이 없어요. 움직임이나 소리만 짧게 적어 보세요. 예를 들면 ‘빙글빙글’, ‘딩동’처럼요.')+'</p>'
+ $('results').querySelectorAll('.live').forEach(el=>startDemo(el,resultTimers))
+ $('results').scrollTop=0
 }
 chapters.forEach((ch,i)=>$('filter').add(new Option(chapterNames[i],ch.key)));
 function showSearch(mode){
@@ -1962,17 +2096,17 @@ function showSearch(mode){
 }
 async function copyPrompt(button){
   const entry=spreads[current]?.entry;if(!entry)return;
-  const share=button.dataset.action==='share',value=share?location.href.split('#')[0]+'#'+entry.id:exercises[entry.id].prompt;
+  const before=button.dataset.base??=button.textContent,share=button.dataset.action==='share',value=share?location.href.split('#')[0]+'#'+entry.id:exercises[entry.id][button.dataset.field||'prompt'];
   let copied=false;
   try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);copied=true;}}catch{}
   if(!copied){
     const field=document.createElement('textarea');field.style.cssText='position:fixed;left:-9999px;top:0';field.value=value;document.body.append(field);field.select();
     try{copied=document.execCommand('copy');}catch{}field.remove();button.focus({preventScroll:true});
   }
-  if(copied){button.textContent='복사했어요';announce(share?'링크를 복사했어요.':'요청문을 복사했어요.');setTimeout(()=>button.textContent=share?'이 용어 링크 복사':'요청문 복사',1700);}
+  if(copied){button.textContent='복사했어요';announce(share?'링크를 복사했어요.':'요청문을 복사했어요.');setTimeout(()=>button.textContent=before,1700);}
   else{
     if(share){window.prompt('링크를 복사해 주세요.',value);return}
-    const text=$('right').querySelector('.prompt'),range=document.createRange();range.selectNodeContents(text);
+    const text=button.parentElement.querySelector('.prompt'),range=document.createRange();range.selectNodeContents(text);
     const sel=getSelection();sel.removeAllRanges();sel.addRange(range);button.textContent='선택한 글을 복사해 주세요';announce('요청문을 선택해 두었어요. 직접 복사해 주세요.');
   }
 }
@@ -1987,7 +2121,14 @@ document.addEventListener('click',event=>{
   const link=event.target.closest('a[href^="#"]');
   if(link&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&event.button===0){
     const dest=parsePlace(link.getAttribute('href'));if(!dest)return;
-    event.preventDefault();if(dialog.open)dialog.close();if(gallery.open)gallery.close();
+    event.preventDefault();
+    const entry=spreads[dest.idx].entry
+    if(entry&&(dialog.open||gallery.open)){
+      const v=link.querySelector('loading-sample')?'loader':link.querySelector('.live')?'live':link.querySelector('.paperSample')?'example':'art'
+      chosenViews.set(entry.id,v)
+      if(dest.idx===current)chooseView(entry,v)
+    }
+    if(dialog.open)dialog.close();if(gallery.open)gallery.close();
     turnTo(dest.idx,dest.side,{scroll:true,focus:true});return;
   }
   const tab=event.target.closest('.plate-tabs button');if(tab){showView(tab.closest('.plate'),tab.dataset.view);return;}
@@ -1995,7 +2136,7 @@ document.addEventListener('click',event=>{
   if(button.dataset.action==='replay'){const fig=button.closest('.plate');stopDemos();startDemo(fig.querySelector('.live'));return;}
   if(button.dataset.action==='fresh'){showSearch('all');$('filter').value='fresh';renderSearch();return}
   if(button.dataset.action==='loaders'){$('galFilter').value='loaders';showGallery();return}
-  if(button.dataset.action==='gallery'){showGallery();return;}
+  if(button.dataset.action==='gallery'){$('galFilter').value=button.dataset.shelf||'7';platesMode=$('galFilter').value!=='screens';showGallery();return;}
   if(button.dataset.action==='mark')bookmark();
   if(['copy','share'].includes(button.dataset.action))copyPrompt(button);
   if(button.dataset.action==='random'){
@@ -2011,25 +2152,47 @@ $('toggleArt').onclick=()=>{platesMode=!platesMode;$('toggleArt').textContent=pl
 const gallery=$('galleryDialog');
 chapters.forEach((ch,i)=>{if(entries.some(e=>e.chapter===i&&demos[e.id]))$('galFilter').add(new Option(chapterNames[i],String(i)));});
 $('galFilter').value=String(chapters.findIndex(c=>c.key==='kinetic'));
-function renderGallery(){
-  const loading=$('galFilter').value==='loaders'
-  $('galleryTitle').textContent=loading?'로딩 도감':'움직임 도감'
-  $('galGrid').classList.toggle('loaders',loading)
-  $('pauseLoaders').hidden=!loading
-  $('toggleArt').hidden=loading
-  if(loading){stopDemos();renderLoaderGrid();return}
-
-  stopDemos();const ch=+$('galFilter').value,list=entries.filter(e=>e.chapter===ch&&demos[e.id]);
-  $('galCount').textContent=list.length+'개';
-  $('galGrid').innerHTML=list.map(e=>makeLink(e.id,(platesMode?art(e.id,'engraving'):'<div class="live lv" data-demo="'+e.id+'" aria-hidden="true"></div>')+'<strong>'+escapeText(e.name)+'</strong><small lang="en">'+escapeText(e.en)+'</small>','gal-card')).join('');
-  $('galGrid').querySelectorAll('.live').forEach(startDemo);$('galGrid').scrollTop=0;
+const extraShelves={
+ screens:['화면 구성',e=>!!e.preview],
+ sounds:['효과음',e=>e.sound!==undefined],
+ design:['디자인',e=>e.chapter===6]
 }
-function showGallery(){if(current<0)return;stopOpening();if(flip)finishFlip(true);if(dialog.open)dialog.close();renderGallery();gallery.showModal();document.body.classList.add('dialog-open');}
-$('openGallery').onclick=showGallery;$('closeGallery').onclick=()=>gallery.close();$('galFilter').onchange=renderGallery;
-gallery.addEventListener('close',()=>{if(gallery.open)return;if(['#atlas','#loaders'].includes(location.hash)&&current===0)writeHistory(0,'right',true);document.body.classList.remove('dialog-open');stopDemos();$('galGrid').innerHTML='';if(current>=0&&spreads[current]?.kind==='entry'){const fig=document.querySelector('#spread .plate');const v=fig?.querySelector('.plate-view:not([hidden])');if(v?.dataset.view==='live')startDemo(v.querySelector('.live'));}});
+for(const [key,[name]] of Object.entries(extraShelves))$('galFilter').add(new Option(name,key))
+function renderGallery(){
+ stopDemos();stopSound()
+ const key=$('galFilter').value,extra=extraShelves[key],loading=key==='loaders',ui=key==='screens',audio=key==='sounds'
+ $('galleryTitle').textContent=(loading?'로딩':extra?extra[0]:'움직임')+' 도감'
+ $('galGrid').classList.toggle('loaders',loading)
+ $('galGrid').classList.toggle('screens',ui)
+ $('pauseLoaders').hidden=!loading
+ $('toggleArt').hidden=loading||!!extra&&!ui
+ if(loading){renderLoaderGrid();return}
+ $('toggleArt').textContent=platesMode?(ui?'화면 예시 보기':'움직임 보기'):'그림 보기'
+ const list=entries.filter(extra?extra[1]:e=>e.chapter===+key&&demos[e.id])
+ $('galCount').textContent=list.length+'개'
+ $('galGrid').innerHTML=list.map(e=>{
+ let body=platesMode||audio||key==="design"?art(e.id,'engraving'):""
+ if(!platesMode&&ui)body='<div class="paperSample" aria-hidden="true"><div>'+e.preview+'</div></div>'
+ if(!platesMode&&!extra)body='<div class="live lv" data-demo="'+e.id+'" aria-hidden="true"></div>'
+ const link=makeLink(e.id,body+'<strong>'+escapeText(e.name)+'</strong><small lang="en">'+escapeText(e.en)+'</small>',audio?'sound-link':'gal-card')
+ return audio?'<div class="gal-card">'+link+listenPanel(e)+'</div>':link
+ }).join('')
+ $('galGrid').querySelectorAll('.live').forEach(el=>startDemo(el));fitScreens()
+ $('galGrid').scrollTop=0
+}
+function showGallery(){if(current<0)return;stopOpening();if(flip)finishFlip(true);if(dialog.open)dialog.close();renderGallery();gallery.showModal();fitScreens();document.body.classList.add('dialog-open');}
+$('openGallery').onclick=showGallery;$('closeGallery').onclick=()=>gallery.close();$('galFilter').onchange=()=>{platesMode=$('galFilter').value!=='screens';renderGallery()};
+function fitScreens(){
+ for(const box of $('galGrid').querySelectorAll('.paperSample')){
+ const inner=box.firstElementChild
+ if(box.clientWidth)inner.style.setProperty('--fit',Math.min((box.clientWidth-10)/Math.max(inner.offsetWidth,inner.scrollWidth),(box.clientHeight-14)/inner.scrollHeight,1))
+ }
+}
+new ResizeObserver(fitScreens).observe($('galGrid'));
+gallery.addEventListener('close',()=>{if(gallery.open)return;stopSound();if(['#atlas','#loaders','#sounds','#screens','#design'].includes(location.hash)&&current===0)writeHistory(0,'right',true);document.body.classList.remove('dialog-open');stopDemos();$('galGrid').innerHTML='';if(current>=0&&spreads[current]?.kind==='entry'){const fig=document.querySelector('#spread .plate');const v=fig?.querySelector('.plate-view:not([hidden])');if(v?.dataset.view==='live')startDemo(v.querySelector('.live'));}});
 gallery.addEventListener('click',event=>{if(event.target!==gallery)return;const r=gallery.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)gallery.close();});
 $('closeSearch').onclick=()=>dialog.close();$('query').oninput=$('filter').onchange=$('sort').onchange=renderSearch;
-dialog.addEventListener('close',()=>{document.body.classList.remove('dialog-open');if(location.hash==='#new'&&current===0)writeHistory(0,'right',true)});
+dialog.addEventListener('close',()=>{clearResults();document.body.classList.remove('dialog-open');if(location.hash==='#new'&&current===0)writeHistory(0,'right',true)});
 dialog.addEventListener('click',event=>{
   if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();
   if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
@@ -2048,7 +2211,7 @@ document.addEventListener('keydown',event=>{if($('notes').open)return;
 function restore(){
   stopOpening();if(flip)finishFlip(true,false);
   if(dialog.open)dialog.close();if(gallery.open)gallery.close();
-  if(location.hash==='#new'){setOpened(true);render(0,'right');showSearch('all');$('filter').value='fresh';renderSearch();return}if(['#loaders','#atlas'].includes(location.hash)){setOpened(true);render(0,'right');$('galFilter').value=location.hash==='#loaders'?'loaders':'7';showGallery();return}const dest=parsePlace(location.hash);
+  if(location.hash==='#new'){setOpened(true);render(0,'right');showSearch('all');$('filter').value='fresh';renderSearch();return}if(['#atlas','#loaders','#sounds','#screens','#design'].includes(location.hash)){setOpened(true);render(0,'right');$('galFilter').value=location.hash==='#atlas'?'7':location.hash.slice(1);platesMode=location.hash!=='#screens';showGallery();return}const dest=parsePlace(location.hash);
   if(!dest){closeBook(false);return;}
   if(current>=0){
     turnTo(dest.idx,dest.side,{history:false,scroll:true,focus:true});
@@ -2061,7 +2224,7 @@ narrow.addEventListener('change',()=>{stopOpening();if(flip)finishFlip(true);if(
 reduced.addEventListener('change',()=>{if(reduced.matches){stopOpening();if(flip)finishFlip(true);}});
 resetClosedCase();
 if(location.hash==='#new'){setOpened(true);render(0,'right');showSearch('all');$('filter').value='fresh';renderSearch()}else if(incoming)restore();
-else if(['#loaders','#atlas'].includes(location.hash)){setOpened(true);render(0,'right');$('galFilter').value=location.hash==='#loaders'?'loaders':'7';showGallery()}
+else if(['#atlas','#loaders','#sounds','#screens','#design'].includes(location.hash)){setOpened(true);render(0,'right');$('galFilter').value=location.hash==='#atlas'?'7':location.hash.slice(1);platesMode=location.hash!=='#screens';showGallery()}
 else writeHistory(-1,'right',true);
 
 </script>
