@@ -632,7 +632,7 @@ loading-sample canvas{width:100%;height:auto;display:block}
 #galGrid.loaders .gal-card small{font-size:.79rem}
 #galGrid.loaders .gal-card{padding:9px 0}
 }
-</style></head>
+</style><style>.plate-tabs{flex-wrap:wrap}.plate-tabs button{white-space:nowrap}.plate-view .loadingPanel{border:0;margin:0}</style></head>
 <body class="is-closed">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="mast">
@@ -814,7 +814,43 @@ const $ = id => document.getElementById(id);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const narrow = matchMedia('(max-width:700px)');
 const embeddedPlates={};
-const blank="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",arts=id=>embeddedPlates[byId.get(id)?.preview?entries[[42,44,86,87][byId.get(id).chapter-12]].id:byId.get(id)?.plate||id]||blank;
+const blank="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+Object.assign(captions,{"paper-cut": "오려 낸 종이를 겹쳐 만든 나무", "collage": "사진과 기차표를 붙인 여행 기록", "pop-up": "책장을 펼치면 솟아오르는 성", "diorama": "작은 가방 속에 꾸민 마을", "paper-texture": "올이 보이는 거친 종이", "drop-shadow": "책과 바닥 사이의 그늘", "confetti": "원뿔에서 터져 나온 색종이", "sparkle": "보석의 모서리에 맺힌 반짝임", "outer-glow": "초승달 바깥을 감싸는 빛", "particle-burst": "비눗방울에서 튄 작은 물방울들", "bloom": "가로등 주위로 번지는 빛", "light-trail": "별똥별이 지나간 자리에 남은 빛", "whoosh": "바람에 휙 날리는 잎사귀", "chime": "흔들리는 손종", "pop": "냄비에서 톡톡 튀는 팝콘", "page-turn": "손끝에서 사락 넘어가는 종이", "drum-roll": "북채 두 개로 번갈아 치는 작은북", "fanfare": "축제를 알리는 나팔 한 쌍", "ducking": "음악 위로 또렷이 들리는 목소리", "tts": "책에 적힌 글을 목소리로", "ambience": "갈매기 울음이 들리는 바닷가", "audio-fade": "점점 작아지는 축음기 소리", "reverb": "동굴 안에 남은 울림", "pitch": "길이에 따라 다른 음을 내는 관", "page-curl": "둥글게 말린 종이 모서리", "iris-in": "작은 원 안으로 드러나는 산", "pan": "제자리에서 방향을 돌리는 카메라", "dolly-in": "바퀴 달린 레일 위의 카메라", "rack-focus": "꽃에서 벌로 옮겨 가는 시선", "match-cut": "보름달과 접시의 닮은 윤곽", "drag-drop": "집게로 각설탕을 옮기는 모습", "snap": "자석 가까이 끌려오는 클립", "touch-target": "손끝이 닿는 넓은 버튼", "swipe": "옆으로 밀어 넘기는 엽서", "long-press": "시계를 보며 꾹 누르는 손", "branching": "두 방향으로 갈라지는 숲길", "reduced-motion": "멈춰 있는 회전목마", "alt-text": "풍경을 말로 들려주는 사진", "keyboard": "손끝으로 고르는 자판", "focus": "지금 누를 키 하나에 모인 시선", "switch-scanning": "스위치 하나로 고르는 세 개의 등", "visual-timer": "시간을 부채꼴로 보여 주는 시계", "reference": "견본을 보며 그림을 그리는 화가", "regression": "다시 살펴보는 자전거 체인", "brief": "작업 전에 펼쳐 보는 설계도", "cache": "바로 꺼내 볼 수 있는 책 더미", "branch": "한 줄기에서 갈라져 나온 두 가지", "lazy-loading": "필요한 칸만 연 서랍장", "navbar": "갈 곳을 한눈에 보여 주는 이정표", "tab-bar": "손끝으로 골라 펼치는 색인", "sidebar": "도구를 세로로 걸어 둔 자리", "pagination": "번호로 찾아가는 낱장", "infinite-scroll": "아래로 길게 이어지는 두루마리", "bottom-nav": "엄지손가락 가까이에 놓인 단추들", "stepper": "깃발까지 세 단계", "anchor-link": "한 곳을 짚어 두는 닻과 책갈피", "primary-button": "가운데 놓인 큼직한 단추", "secondary-button": "큰 조절판 옆 작은 단추", "ghost-button": "윤곽만 도드라지는 유리판", "icon-button": "별이 새겨진 단추", "segmented-control": "한 줄로 맞붙은 선택 스위치", "split-button": "두 부분으로 나뉜 단추", "button-group": "한데 모인 재생 조절 단추", "chip": "선택한 조건에 붙이는 표식", "textarea": "여러 줄을 적는 엽서", "radio-button": "한 채널을 고르는 라디오", "combobox": "색인 카드와 글을 쓰는 펜", "range-slider": "두 지점을 정하는 눈금자", "date-picker": "하루를 골라 표시한 달력", "time-picker": "시각을 맞추는 손", "color-picker": "부채처럼 펼친 색 견본", "file-upload": "우편함에 넣는 편지", "search-bar": "책 제목을 찾는 돋보기", "autocomplete": "빈칸에 맞을 마지막 조각", "number-stepper": "누를 때마다 숫자가 바뀌는 계수기", "otp-input": "여섯 자리 번호를 맞추는 자물쇠", "snackbar": "방금 한 일을 되돌리는 표시", "banner": "멀리서도 보이는 현수막", "dialog": "서로 주고받는 말풍선", "popover": "봉투 위로 나온 짧은 쪽지", "badge": "새 소식을 알리는 작은 표식", "progress-bar": "물이 절반쯤 찬 병", "empty-state": "아직 책이 없는 서가", "confirm-dialog": "자르기 전에 다시 보는 점선", "list": "한 줄씩 확인하는 목록", "table": "행과 열로 나눈 시간표", "hero-section": "공연을 알리는 대표 포스터", "footer": "책 끝에 찍힌 장식", "header": "신문 맨 위에 놓인 제호", "divider": "두 내용을 나누는 가로 장식", "bottom-sheet": "아래에서 꺼내는 서랍", "split-view": "글과 그림을 함께 펼친 책", "masonry": "틈을 맞춰 쌓은 여러 크기의 벽돌", "avatar": "얼굴을 새긴 작은 장신구", "tag": "물건에 매다는 꼬리표", "rating": "만족도를 나타내는 별 다섯 개", "pricing-table": "나란히 놓인 상품과 가격표", "chart": "높이로 비교하는 막대그래프", "code-block": "한 틀에 모아 둔 활자", "blockquote": "책에서 옮겨 적은 문장의 따옴표", "media-player": "음악을 들려주는 축음기", "map": "목적지에 표시한 지도", "calendar": "약속을 적어 붙인 벽걸이 달력", "stat-card": "한눈에 들어오는 점수판", "activity-timeline": "시간에 따라 이어지는 사건들", "login": "자물쇠에 맞는 열쇠", "settings": "내게 맞게 조절하는 손잡이", "dashboard": "여러 상태를 모아 보는 계기판", "landing-page": "관람객을 맞이하는 전시장 입구", "checkout": "영수증이 나오는 계산대", "cart": "물건을 담아 두는 카트", "profile": "초상화가 담긴 명함", "search-results": "찾은 문서를 살펴보는 돋보기", "404-page": "문 닫은 가게 앞의 안내판", "hover": "손이 가까워지면 빛나는 단추", "scale": "크기만 다른 코끼리 한 쌍", "scroll-reveal": "펼칠수록 드러나는 풍경", "loading-bars": "높이가 다른 막대 다섯 개", "loading-bar": "눈금 위를 움직이는 짧은 표시", "progress-ring": "완료한 만큼 채워진 원", "typing-indicator": "답장을 쓰고 있다는 세 개의 점"})
+const sheetIndex = new Map()
+const sheetRequests = new Map()
+const sheetKeys = [["paper-cut", "collage", "pop-up", "diorama", "paper-texture", "drop-shadow", "confetti", "sparkle", "outer-glow", "particle-burst", "bloom", "light-trail", "whoosh", "chime", "pop", "page-turn", "drum-roll", "fanfare", "ducking", "tts", "ambience", "audio-fade", "reverb", "pitch", "page-curl"], ["iris-in", "pan", "dolly-in", "rack-focus", "match-cut", "drag-drop", "snap", "touch-target", "swipe", "long-press", "branching", "reduced-motion", "alt-text", "keyboard", "focus", "switch-scanning", "visual-timer", "reference", "regression", "brief", "cache", "branch", "lazy-loading", "navbar", "tab-bar"], ["sidebar", "pagination", "infinite-scroll", "bottom-nav", "stepper", "anchor-link", "primary-button", "secondary-button", "ghost-button", "icon-button", "segmented-control", "split-button", "button-group", "chip", "textarea", "radio-button", "combobox", "range-slider", "date-picker", "time-picker", "color-picker", "file-upload", "search-bar", "autocomplete", "number-stepper"], ["otp-input", "snackbar", "banner", "dialog", "popover", "badge", "progress-bar", "empty-state", "confirm-dialog", "list", "table", "hero-section", "footer", "header", "divider", "bottom-sheet", "split-view", "masonry", "avatar", "tag", "rating", "pricing-table", "chart", "code-block", "blockquote"], ["media-player", "map", "calendar", "stat-card", "activity-timeline", "login", "settings", "dashboard", "landing-page", "checkout", "cart", "profile", "search-results", "404-page", "hover", "scale", "scroll-reveal", "loading-bars", "loading-bar", "progress-ring", "typing-indicator"]]
+sheetKeys.forEach((ids,i)=>ids.forEach(id=>sheetIndex.set(id,i+1)))
+async function loadPrints(sheet){
+  const response=await fetch('plates'+sheet+'.json')
+  if(!response.ok)throw new Error('삽화 '+sheet)
+  const data=await response.json()
+  for(const id of sheetKeys[sheet-1]){
+    if(!data[id]?.startsWith('data:image/webp;base64,'))throw new Error(id)
+    embeddedPlates[id]=data[id]
+  }
+  for(const img of document.querySelectorAll('img[data-print]')){
+    const id=img.dataset.print
+    if(sheetIndex.get(id)===sheet)img.src=embeddedPlates[id]
+  }
+}
+function arts(id){
+  const sheet=sheetIndex.get(id)
+  if(sheet&&!sheetRequests.has(sheet)){
+    const request=loadPrints(sheet).catch(()=>{
+      sheetRequests.delete(sheet)
+      const currentPlate=document.querySelector('#left .plate img')
+      if(currentPlate&&sheetIndex.get(currentPlate.dataset.print)===sheet){
+        const retry=document.createElement('button')
+        retry.className='copy'
+        retry.textContent='삽화 다시 불러오기'
+        retry.onclick=()=>{retry.remove();currentPlate.src=arts(currentPlate.dataset.print)}
+        currentPlate.after(retry)
+      }
+    })
+    sheetRequests.set(sheet,request)
+  }
+  return embeddedPlates[id]||blank
+}
 let bookplate = blank;
 const escapeText = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const announce = value => { $('notice').textContent=value; };
@@ -1054,7 +1090,7 @@ customElements.define('loading-sample',class extends HTMLElement{
   connectedCallback(){
     if(!this.firstElementChild)this.innerHTML='<canvas width="320" height="168" aria-hidden="true"></canvas>'
     this.firstElementChild.dataset.loader=this.dataset.kind
-    samples.add(this.firstElementChild)
+    if(!this.closest('[hidden]'))samples.add(this.firstElementChild)
     syncLoaders()
   }
   disconnectedCallback(){samples.delete(this.firstElementChild)}
@@ -1083,19 +1119,13 @@ document.addEventListener('click',event=>{
 reduced.addEventListener('change',()=>{loadersPaused=reduced.matches;syncLoaders()})
 
 function plateFigure(e){
-  return loaderById.has(e.id)?loaderPanel(e):originalPlate(e)
-}
-function originalPlate(e){
-
-  if(e.preview){
-    return '<figure class="plate"><div class="paperSample" role="img" aria-label="'+escapeText(e.name)+' 화면 예시"><div>'+e.preview+'</div></div><figcaption>'+escapeText(e.name)+' 화면 예시</figcaption></figure>'
-  }
-
   const views=[];
   views.push(['art','그림',art(e.id),escapeText(captions[e.id])]);
+  if(e.preview)views.push(['example','화면 예시','<div class="paperSample" role="img" aria-label="'+escapeText(e.name)+' 화면 예시"><div>'+e.preview+'</div></div>',escapeText(e.name)+' 화면 예시'])
+  if(loaderById.has(e.id))views.push(['loader','로딩 예시',loaderPanel(e),loaderById.get(e.id).kind])
   if(demos[e.id])views.push(['live','화면 예시','<div class="live lv" data-demo="'+e.id+'" role="img" aria-label="'+escapeText(e.name)+' 화면 예시"></div>','<span class="live-bar"><span>움직이는 화면 예시예요.</span><button data-action="replay">다시 보기</button></span>']);
   if(codes[e.id])views.push(['code','코드','<pre class="codeview"><code>'+escapeText(codes[e.id])+'</code></pre>','이 말을 코드로 쓰면 이런 느낌이에요.']);
-  const first='art';
+  const first=loaderById.has(e.id)&&!sheetIndex.has(e.id)?'loader':'art';
   const tabs=views.length>1?'<div class="plate-tabs" role="tablist">'+views.map(v=>'<button role="tab" data-view="'+v[0]+'" aria-selected="'+(v[0]===first)+'">'+v[1]+'</button>').join('')+'</div>':'';
   return '<figure class="plate" data-first="'+first+'">'+tabs+views.map(v=>'<div class="plate-view" data-view="'+v[0]+'"'+(v[0]===first?'':' hidden')+'>'+v[2]+'</div>').join('')+
     '<figcaption class="reveal-caption">'+views.find(v=>v[0]===first)[3]+'</figcaption></figure>';
@@ -1128,7 +1158,13 @@ function showView(fig,view){
   fig.querySelectorAll('.plate-tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===view)));
   fig.querySelectorAll('.plate-view').forEach(v=>v.hidden=v.dataset.view!==view);
   const e=spreads[current]?.entry,cap=fig.querySelector('figcaption');
-  if(e&&cap)cap.innerHTML=view==='art'?escapeText(captions[e.id]):view==='live'?'<span class="live-bar"><span>움직이는 화면 예시예요.</span><button data-action="replay">다시 보기</button></span>':'이 말을 코드로 쓰면 이런 느낌이에요.';
+  if(e&&cap)cap.innerHTML=view==='example'?escapeText(e.name)+' 화면 예시':view==='loader'?loaderById.get(e.id).kind:view==='art'?escapeText(captions[e.id]):view==='live'?'<span class="live-bar"><span>움직이는 화면 예시예요.</span><button data-action="replay">다시 보기</button></span>':'이 말을 코드로 쓰면 이런 느낌이에요.';
+  const frame=fig.querySelector('loading-sample canvas')
+  if(frame){
+    if(view==='loader')samples.add(frame)
+    else samples.delete(frame)
+    syncLoaders()
+  }
   if(view==='live')startDemo(fig.querySelector('.live'));
 }
 const sketches=(()=>{let slow=false;
@@ -1237,7 +1273,7 @@ function entryPages(e){
   $('right').innerHTML=run(title+' · 실습','In Practice')+'<h2 class="practice-title focus-title" tabindex="-1">이렇게 부탁해요</h2>'+
     '<section class="prompt-box"><h3 class="example-label">'+(loaderById.has(e.id)?'로딩 효과 요청문':'용어를 넣은 요청문')+'</h3><p class="prompt">'+markTerm(x.prompt,e.name)+'</p><button class="copy" data-action="copy">요청문 복사</button></section>'+
     (x.more?'<section class="term-say"><h3 class="example-label">다른 예시</h3><p class="say">'+markTerm(x.more,e.name)+'</p></section>':'')+
-    (e.plate||e.preview?'<section class="term-say"><h3 class="example-label">평소 쓰는 말로</h3><p class="say">'+escapeText(e.example)+'</p></section>':'')+result+demo+sketches(e.id)+(loaderById.has(e.id)&&!e.id.startsWith('loading-')&&!['typing-indicator','progress-ring'].includes(e.id)?originalPlate(e):'')+footer(n+1);
+    (e.plate||e.preview?'<section class="term-say"><h3 class="example-label">평소 쓰는 말로</h3><p class="say">'+escapeText(e.example)+'</p></section>':'')+result+demo+sketches(e.id)+footer(n+1);
   if(chapters[ch].key==='motion')setupMotion(Number(e.id.split('-')[1])-1);
   stopDemos();const fig=document.querySelector('#spread .plate');if(fig?.dataset.first==='live')startDemo(fig.querySelector('.live'));
 }
