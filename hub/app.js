@@ -17,6 +17,42 @@ const Q = {
   dust: SMALL ? 260 : 520
 };
 const PALETTE = ['#ffb08a', '#ffd36b', '#8fb8ff', '#c3a6ff', '#7fe0c4', '#ff9cc6'];
+H.works.forEach((w, i) => { w.hex = w.color || PALETTE[i % PALETTE.length]; });
+
+/* 목록 만들기 · 3D 없이 여는 카드 (3D가 안 되는 기기에서도 쓰여요) */
+function buildList(onPick) {
+  const lb = document.getElementById('listBody'); lb.innerHTML = '';
+  const ul = document.createElement('ul');
+  H.works.forEach((w) => {
+    const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button';
+    b.style.setProperty('--c', w.hex);
+    b.innerHTML = '<img alt=""><span><b></b><i></i></span>'; b.querySelector('img').src = w.img; b.querySelector('b').textContent = w.title; b.querySelector('i').textContent = w.sub || '';
+    b.onclick = () => onPick(w);
+    li.appendChild(b); ul.appendChild(li);
+  });
+  lb.appendChild(ul);
+}
+function fillPop(w) {
+  const g = (id) => document.getElementById(id);
+  g('card').style.setProperty('--c', w.hex);
+  g('popImg').src = w.img; g('popImg').alt = w.title + ' 첫 화면';
+  g('popCat').textContent = (w.tags || [])[0] || ''; g('popTitle').textContent = w.title; g('popSub').textContent = w.sub || '';
+  g('popDesc').textContent = w.desc || '';
+  g('popTags').innerHTML = ''; (w.tags || []).forEach((t) => { const sp = document.createElement('span'); sp.textContent = t; g('popTags').appendChild(sp); });
+  g('popOpen').href = w.url;
+}
+function fallbackToList() {
+  const g = (id) => document.getElementById(id);
+  document.body.classList.add('ready', 'no3d');
+  g('space').style.display = 'none'; g('homeBtn').style.display = 'none'; g('openList').style.display = 'none';
+  const pop = g('pop'), glow = g('glow');
+  const close = () => { pop.classList.remove('show'); glow.style.opacity = 0; };
+  buildList((w) => { fillPop(w); glow.style.setProperty('--g2', w.hex); glow.style.opacity = 0.55; pop.classList.add('show'); setTimeout(() => g('popOpen').focus({ preventScroll: true }), 60); });
+  g('list').classList.add('show', 'static');
+  g('popBack').onclick = close;
+  pop.addEventListener('click', (e) => { if (e.target === pop) close(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+}
 const visitedKey = 'starlight-visited';
 let visited = false;
 try { visited = localStorage.getItem(visitedKey) === '1'; localStorage.setItem(visitedKey, '1'); } catch (e) { /* 저장 안 돼도 괜찮아요 */ }
@@ -333,8 +369,7 @@ H.works.forEach((w, i) => {
   const r = rng(hashStr(w.id));
   const ang = i * 2.39996 + 0.6, rad = 58 * Math.sqrt(i + 0.8);
   const p = new THREE.Vector3(Math.cos(ang) * rad * SX + (r() - 0.5) * 18, Math.sin(ang) * rad * SY + (r() - 0.5) * 14, (r() - 0.5) * 80);
-  const color = new THREE.Color(w.color || PALETTE[i % PALETTE.length]);
-  w.hex = '#' + color.getHexString();
+  const color = new THREE.Color(w.hex);
   const g = new THREE.Group(); g.position.copy(p);
   const mk = (tex, sc, op, col) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false })); sp.scale.setScalar(sc); g.add(sp); return sp; };
   const halo = mk(glowTex, 40, 0.5, color);
@@ -576,12 +611,7 @@ function enterStar(w, dir) {
 }
 function showPop(w) {
   body.classList.remove('flying');
-  const card = $('#card'); card.style.setProperty('--c', w.hex);
-  $('#popImg').src = w.img; $('#popImg').alt = `${w.title} 첫 화면`;
-  $('#popCat').textContent = (w.tags || [])[0] || ''; $('#popTitle').textContent = w.title; $('#popSub').textContent = w.sub || '';
-  $('#popDesc').textContent = w.desc || '';
-  $('#popTags').innerHTML = ''; (w.tags || []).forEach((t) => { const s = document.createElement('span'); s.textContent = t; $('#popTags').appendChild(s); });
-  $('#popOpen').href = w.url;
+  fillPop(w);
   pop.classList.add('show');
   setTimeout(() => $('#popOpen').focus({ preventScroll: true }), 60);
   $('#live').textContent = `${w.title} 도착. 자료 열기 버튼이 있어요.`;
@@ -625,22 +655,10 @@ $('#homeBtn').onclick = () => {
   const th1 = Math.round(th0 / (Math.PI * 2)) * Math.PI * 2;
   tween(REDUCE ? 0 : 1.8, (p) => { const e = easeIO(p); orbit.target.copy(t0).lerp(homeOrbit.target, e); orbit.radius = lerp(r0, homeOrbit.radius, e); orbit.theta = lerp(th0, th1, e); orbit.phi = lerp(ph0, 0.2, e); });
 };
-const listBody = $('#listBody');
-{
-  const ul = document.createElement('ul');
-  works.forEach((w) => {
-    const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button';
-    b.style.setProperty('--c', w.hex);
-    b.innerHTML = `<img alt=""><span><b></b><i></i></span>`; b.querySelector('img').src = w.img; b.querySelector('b').textContent = w.title; b.querySelector('i').textContent = w.sub || '';
-    b.onclick = () => { closeList(); if (state === 'intro') finishIntro(); setTimeout(() => flyTo(w), 80); };
-    li.appendChild(b); ul.appendChild(li);
-  });
-  listBody.appendChild(ul);
-}
+buildList((w0) => { closeList(); if (state === 'intro') finishIntro(); const w = works.find((x) => x.id === w0.id); setTimeout(() => flyTo(w), 80); });
 function openList() { $('#list').classList.add('show'); $('#closeList').focus(); }
 function closeList() { $('#list').classList.remove('show'); }
 $('#openList').onclick = openList; $('#closeList').onclick = closeList;
-function fallbackToList() { canvas.style.display = 'none'; body.classList.add('ready'); setTimeout(openList, 0); }
 
 /* ───────────── 15. 첫 등장 ───────────── */
 let introT = 0; const INTRO = REDUCE ? 0 : 4.2;
