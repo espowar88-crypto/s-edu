@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>별빛 자료실 — 수업 도구 모음</title>
+<meta name="description" content="직접 만든 수업 도구 세 가지를 한곳에서 열어요: 장애인식개선교육 별의 스펙트럼, 케이스 파일, 바이브코딩 용어사전.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l7.5 18.5L58 25l-14 12.5L48 58 32 47 16 58l4-20.5L6 25l18.5-2.5z' fill='%23f2c14e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f2340;--ink-soft:#4a4f6e;--paper:#fbf6ea;--card:#fffdf7;
+  --gold:#f2c14e;--line:#e7dcc3;--night:#262b4f;--night2:#3a3f6b;
+  --c1:#e9806e;--c2:#d9a640;--c3:#6f86c9;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  color:var(--ink);background:var(--paper);line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.sky{
+  position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 90% at 50% 0%,var(--night2) 0%,var(--night) 70%);
+  padding:56px 20px 88px;text-align:center;
+}
+.sky::after{ /* 종이 가장자리 */
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;
+  background:var(--paper);
+  clip-path:polygon(0 60%,6% 45%,13% 62%,21% 40%,29% 58%,37% 42%,45% 60%,53% 38%,61% 57%,69% 41%,77% 60%,85% 44%,93% 58%,100% 46%,100% 100%,0 100%);
+}
+.stars span{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:.95}}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.04em;
+  padding:6px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#f6e7bd;
+}
+.badge svg{width:16px;height:16px}
+h1{font-family:Jua,inherit;font-weight:400;font-size:clamp(34px,7vw,56px);margin:14px 0 6px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{margin:0 auto;max-width:34em;color:#d9dcf0;font-size:clamp(15px,2.6vw,18px)}
+main{max-width:1120px;margin:-36px auto 0;padding:0 20px 56px;position:relative;z-index:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{
+  display:flex;flex-direction:column;background:var(--card);border-radius:18px;overflow:hidden;
+  border:1px solid var(--line);text-decoration:none;
+  box-shadow:0 1px 0 rgba(31,35,64,.04),0 10px 24px -14px rgba(31,35,64,.35);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;
+}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(31,35,64,.5)}
+.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.thumb{position:relative;aspect-ratio:16/9;background:#ddd;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .thumb img{transform:scale(1.03)}
+.num{
+  position:absolute;left:14px;top:14px;width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;font-family:Jua,inherit;font-size:20px;color:#fff;
+  background:var(--accent);box-shadow:0 4px 10px rgba(0,0,0,.25)
+}
+.body{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1;border-top:5px solid var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 16%,#fff);color:color-mix(in srgb,var(--accent) 70%,#000)}
+.card h2{font-family:Jua,inherit;font-weight:400;font-size:26px;line-height:1.25;margin:2px 0 0}
+.card h2 small{display:block;font-family:inherit;font-size:15px;color:var(--ink-soft);margin-top:4px}
+.card p{margin:0;color:var(--ink-soft);font-size:15.5px}
+.go{
+  margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+  font-family:Jua,inherit;font-size:18px;padding:10px 18px;border-radius:12px;
+  background:var(--night);color:#fff;
+}
+.go svg{width:18px;height:18px;transition:transform .25s}
+.card:hover .go svg{transform:translateX(4px)}
+.c1{--accent:var(--c1)}.c2{--accent:var(--c2)}.c3{--accent:var(--c3)}
+footer{text-align:center;color:var(--ink-soft);font-size:13.5px;padding:0 20px 40px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="sky">
+  <div class="stars" aria-hidden="true"></div>
+  <span class="badge"><svg viewBox="0 0 24 24" fill="#f2c14e" aria-hidden="true"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.8L18.2 22 12 18.1 5.8 22l1.6-7.6L2 9.6l7.1-.7z"/></svg>수업 도구 모음</span>
+  <h1>별빛 <em>자료실</em></h1>
+  <p class="lead">직접 만든 수업 도구 세 가지를 한곳에 모았어요. 카드를 누르면 바로 열려요.</p>
+</header>
+
+<main>
+  <div class="grid">
+    <a class="card c1" href="https://star-lesson.pages.dev/lesson/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="img/star-spectrum.webp" alt="별의 스펙트럼 수업 고르기 화면" width="800" height="450"><span class="num">1</span></div>
+      <div class="body">
+        <div class="tags"><span class="tag">학생 수업</span><span class="tag">3차시</span><span class="tag">난이도 3단계</span></div>
+        <h2>별의 스펙트럼<small>장애인식개선교육</small></h2>
+        <p>사람마다 편한 방법이 다르다는 걸 놀이와 퀴즈로 배워요. 특수학교·일반학교에 맞춰 내용을 고를 수 있어요.</p>
+        <span class="go">수업 열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+
+    <a class="card c2" href="https://ai-detective-6uy.pages.dev/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="img/case-file.webp" alt="케이스 파일 첫 화면" width="800" height="450"><span class="num">2</span></div>
+      <div class="body">
+        <div class="tags"><span class="tag">학생 수업</span><span class="tag">탐정 놀이</span><span class="tag">학습지</span></div>
+        <h2>케이스 파일<small>진짜일까? 가짜일까?</small></h2>
+        <p>탐정이 되어 사건 파일을 열고, 멈추고 살펴보며 진짜와 가짜를 가려내요. 학습지도 함께 있어요.</p>
+        <span class="go">사건 열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+
+    <a class="card c3" href="https://vibe-dictionary.espowar.workers.dev/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="img/vibe-dictionary.webp" alt="바이브코딩 용어사전 표지" width="800" height="450"><span class="num">3</span></div>
+      <div class="body">
+        <div class="tags"><span class="tag">선생님용</span><span class="tag">용어 218개</span><span class="tag">그림 사전</span></div>
+        <h2>바이브코딩 용어사전<small>별빛 도서관</small></h2>
+        <p>AI에게 화면·움직임·디자인을 부탁할 때 쓰는 말을 그림과 생활 속 비유로 풀었어요.</p>
+        <span class="go">사전 열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer>각 자료는 새 창에서 열려요.</footer>
+
+<script>
+(function(){
+  var box=document.querySelector('.stars');if(!box)return;
+  for(var i=0;i<46;i++){
+    var s=document.createElement('span');
+    s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*85)+'%';
+    var z=Math.random()<.2?4:2;s.style.width=s.style.height=z+'px';
+    s.style.animationDelay=(Math.random()*3.2)+'s';
+    box.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
