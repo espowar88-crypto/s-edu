@@ -50,13 +50,13 @@ window.HUB = {
       img: "img/training.webp"
     },
     {
-      id: "cheongseon-go",
-      title: "청선별GO",
+      id: "stargo",
+      title: "STAR:GO",
       sub: "학교차원 PBS · 기대행동 연습 게임",
-      desc: "학교버스, 교실, 복도, 화장실, 엘리베이터, 급식실, 도서관에서 안전·존중·책임감 약속을 연습해요. 청이와 선이 가운데 한 명을 골라 아홉 장면을 지나요. 모은 스티커는 인쇄해서 오려 붙일 수 있어요.",
+      desc: "학교버스, 교실, 복도, 화장실, 엘리베이터, 급식실, 도서관에서 안전·존중·책임감 약속을 연습해요. 별이와 달이 가운데 한 명을 골라 아홉 장면을 지나요. 모은 스티커는 인쇄해서 오려 붙일 수 있어요. 설정에서 학교 이름을 바꾸면 어느 학교에서나 쓸 수 있어요.",
       tags: ["학생 수업", "긍정적 행동지원", "교실 TV용"],
-      url: "cheongseon-go/",
-      img: "img/cheongseon-go.webp"
+      url: "stargo/",
+      img: "img/stargo.webp"
     }
   ]
 };
