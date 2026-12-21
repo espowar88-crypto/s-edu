@@ -48,6 +48,15 @@ window.HUB = {
       tags: ["선생님 연수", "AI 활용", "영상 포함"],
       url: "training/",
       img: "img/training.webp"
+    },
+    {
+      id: "cheongseon-go",
+      title: "청선별GO",
+      sub: "학교 약속 연습 게임",
+      desc: "청이, 선이와 함께 등교부터 하교까지 하루를 보내며 안전·존중·책임감 약속을 연습해요. 약속을 지키면 스티커를 모으고, 모은 스티커는 인쇄해서 오려 붙일 수 있어요.",
+      tags: ["학생 수업", "긍정적 행동지원", "교실 TV용"],
+      url: "cheongseon-go/",
+      img: "img/cheongseon-go.webp"
     }
   ]
 };
