@@ -59,8 +59,9 @@ addEventListener('DOMContentLoaded', ()=>{
     touch-action:manipulation;-webkit-user-select:none;user-select:none;
     -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 
-  #fit{position:fixed;inset:0;display:grid;place-items:center}
-  #stage{width:1280px;height:720px;position:relative;overflow:hidden;
+  #fit{position:fixed;inset:0}
+  /* 창이 1280px보다 좁아도 잘리지 않도록 무대를 창 한가운데에 고정한다 */
+  #stage{width:1280px;height:720px;position:absolute;left:50%;top:50%;margin:-360px 0 0 -640px;overflow:hidden;
     background:var(--cream);transform-origin:center center;box-shadow:0 0 60px rgba(0,0,0,.5)}
 
   .screen{position:absolute;inset:0;display:none}
