@@ -57,6 +57,15 @@ window.HUB = {
       tags: ["학생 수업", "긍정적 행동지원", "교실 TV용"],
       url: "stargo/",
       img: "img/stargo.webp"
+    },
+    {
+      id: "seollal",
+      title: "설이의 설날",
+      sub: "설날 계기교육 게임",
+      desc: "설이와 함께 할머니 댁에서 설날을 보내요. 설빔을 골라 입고 새해 인사를 드린 뒤, 세뱃돈을 어떻게 할지 정해요. 설날 음식을 만들어 상을 차리고, 윷을 던지고, 새해 소원을 나무에 달아요. 하고 싶은 장만 골라서 할 수 있어요. 학습지는 특수학교 가·나·다와 일반학교 기초·기본·심화로 나뉘어 있어요.",
+      tags: ["학생 수업", "설날 계기교육", "수준별 학습지"],
+      url: "https://seollal-game.espowar.workers.dev/",
+      img: "img/seollal.webp"
     }
   ]
 };
