@@ -260,15 +260,16 @@ const NEB_FS = `
   }`;
 const NEB_RES = SMALL ? 384 : 512;
 function nebulaTexture(cA, cB, cC, seed, stretch = 1) {
-  const rt = new THREE.WebGLRenderTarget(NEB_RES, NEB_RES, { type: THREE.UnsignedByteType });
+  const rt = new THREE.WebGLRenderTarget(NEB_RES, NEB_RES, { type: THREE.UnsignedByteType, depthBuffer: false });
   const mat = new THREE.ShaderMaterial({
     uniforms: { cA: { value: new THREE.Color(cA) }, cB: { value: new THREE.Color(cB) }, cC: { value: new THREE.Color(cC) }, seed: { value: seed }, stretch: { value: stretch } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: NEB_FS
   });
-  const s = new THREE.Scene(); s.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+  const geo = new THREE.PlaneGeometry(2, 2);
+  const s = new THREE.Scene(); s.add(new THREE.Mesh(geo, mat));
   renderer.setRenderTarget(rt); renderer.render(s, camera); renderer.setRenderTarget(null);
-  mat.dispose();
+  mat.dispose(); geo.dispose();
   return rt.texture;
 }
 const nebulae = [];
@@ -569,6 +570,9 @@ canvas.addEventListener('touchend', () => { pinch0 = 0; touches.clear(); }, { pa
 
 /* ───────────── 13. 항해 → 도착 → 별 속으로 → 팝업 ───────────── */
 const glowEl = $('#glow');
+// 안 보일 때는 빛 애니메이션이 메모리를 쓰지 않게 숨겨요
+function setGlow(v) { glowEl.style.opacity = v; glowEl.style.visibility = v > 0 ? 'visible' : 'hidden'; }
+setGlow(0);
 const pop = $('#pop');
 let current = null, returnTo = null;
 function flyTo(w) {
@@ -585,7 +589,7 @@ function flyTo(w) {
   returnTo = { pos: P0, look: L0 };
   const g1 = '#ffffff', g2 = '#' + new THREE.Color('#ffffff').lerp(w.color, 0.45).getHexString(), g3 = '#' + w.color.clone().multiplyScalar(0.55).getHexString();
   glowEl.style.setProperty('--g1', g1); glowEl.style.setProperty('--g2', g2); glowEl.style.setProperty('--g3', g3);
-  if (REDUCE) { showPop(w); glowEl.style.opacity = 0.9; state = 'popup'; return; }
+  if (REDUCE) { showPop(w); setGlow(0.9); state = 'popup'; return; }
   const dur = clamp(1.3 + dist / 300, 1.5, 2.5) * (visited ? 0.75 : 1);
   const B = new THREE.Vector3();
   tween(dur, (p) => {
@@ -606,7 +610,7 @@ function enterStar(w, dir) {
     camera.position.copy(P1).lerp(P2, easeOut(p));
     camera.fov = 55 - 18 * e; camera.updateProjectionMatrix();
     w.halo.scale.setScalar(40 + 220 * e);
-    glowEl.style.opacity = (e * 0.92).toFixed(3);
+    setGlow((e * 0.92).toFixed(3));
   }, () => { state = 'popup'; showPop(w); });
 }
 function showPop(w) {
@@ -618,17 +622,17 @@ function showPop(w) {
 }
 function goBack() {
   if (state !== 'popup') return;
-  state = 'returning'; pop.classList.remove('show');
+  state = 'returning'; pop.classList.remove('show'); wake();
   const w = current;
   const P1 = camera.position.clone(), L1 = look.clone();
   const P2 = orbitPos(orbit), L2 = orbit.target.clone();
   const fov1 = camera.fov;
-  if (REDUCE) { body.classList.remove('away'); glowEl.style.opacity = 0; camera.position.copy(P2); look.copy(L2); camera.fov = 55; camera.updateProjectionMatrix(); w.halo.scale.setScalar(40); state = 'idle'; return; }
+  if (REDUCE) { body.classList.remove('away'); setGlow(0); camera.position.copy(P2); look.copy(L2); camera.fov = 55; camera.updateProjectionMatrix(); w.halo.scale.setScalar(40); state = 'idle'; return; }
   tween(1.7, (p) => {
     const e = easeIO(p);
     camera.position.copy(P1).lerp(P2, e); look.copy(L1).lerp(L2, e);
     camera.fov = lerp(fov1, 55, e); camera.updateProjectionMatrix();
-    glowEl.style.opacity = (0.92 * (1 - easeOut(clamp(p * 2.2, 0, 1)))).toFixed(3);
+    setGlow((0.92 * (1 - easeOut(clamp(p * 2.2, 0, 1)))).toFixed(3));
     w.halo.scale.setScalar(lerp(260, 40, easeOut(clamp(p * 1.6, 0, 1))));
   }, () => { state = 'idle'; current = null; body.classList.remove('away'); });
   setTimeout(() => body.classList.remove('away'), 900);
@@ -638,7 +642,7 @@ function skip() {
   const w = current; tweens = [];
   const dir = camera.position.clone().sub(w.pos).normalize();
   camera.position.copy(w.pos).addScaledVector(dir, 2.5); look.copy(w.pos); camera.fov = 37; camera.updateProjectionMatrix();
-  glowEl.style.opacity = 0.92; w.halo.scale.setScalar(260); state = 'popup'; showPop(w);
+  setGlow(0.92); w.halo.scale.setScalar(260); state = 'popup'; showPop(w);
 }
 $('#skip').addEventListener('click', skip);
 $('#popBack').addEventListener('click', goBack);
@@ -657,7 +661,7 @@ $('#homeBtn').onclick = () => {
 };
 buildList((w0) => { closeList(); if (state === 'intro') finishIntro(); const w = works.find((x) => x.id === w0.id); setTimeout(() => flyTo(w), 80); });
 function openList() { $('#list').classList.add('show'); $('#closeList').focus(); }
-function closeList() { $('#list').classList.remove('show'); }
+function closeList() { $('#list').classList.remove('show'); wake(); }
 $('#openList').onclick = openList; $('#closeList').onclick = closeList;
 
 /* ───────────── 15. 첫 등장 ───────────── */
@@ -685,6 +689,15 @@ const clock = new THREE.Clock();
 const prevCam = new THREE.Vector3();
 const drift = new THREE.Vector3(); let driftK = 0;
 let frames = 0, slowFrames = 0, tuned = 0, t = 0;
+// 카드나 목록이 화면을 덮으면 잠시 뒤 그리기를 쉬고, 닫으면 다시 그려요 (발열·배터리)
+let running = true, restSince = 0;
+const covered = () => !tweens.length && (state === 'popup' || $('#list').classList.contains('show'));
+function wake() {
+  restSince = 0;
+  if (running || document.hidden) return;
+  clock.getDelta(); running = true; renderer.setAnimationLoop(frame);
+}
+function rest() { running = false; renderer.setAnimationLoop(null); }
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.05); t += dt;
   const now = performance.now();
@@ -754,10 +767,14 @@ function frame() {
       frames = 0; slowFrames = 0;
     }
   }
+
+  if (!covered()) restSince = 0;
+  else if (!restSince) restSince = now;
+  else if (now - restSince > 800) queueMicrotask(rest); // 이 함수가 끝난 뒤에 멈춰야 그리기가 겹쳐 돌지 않아요
 }
 renderer.setAnimationLoop(frame);
-document.addEventListener('visibilitychange', () => { renderer.setAnimationLoop(document.hidden ? null : frame); if (!document.hidden) clock.getDelta(); });
-addEventListener('resize', () => { const r0 = homeOrbit.radius; homeOrbit.radius = homeRadius(); if (Math.abs(orbit.radius - r0) < 1) orbit.radius = homeOrbit.radius; camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) rest(); else wake(); });
+addEventListener('resize', () => { const r0 = homeOrbit.radius; homeOrbit.radius = homeRadius(); if (Math.abs(orbit.radius - r0) < 1) orbit.radius = homeOrbit.radius; camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); wake(); });
 
 // 확인용
 window.__hub = { pick: (x, y) => { const w = pick(x, y); return w ? w.id : null; }, pts: () => works.map((w) => [w.id, Math.round(w.sx), Math.round(w.sy), w.front]), flyTo: (id) => flyTo(works.find((w) => w.id === id)), skip, goBack, get state() { return state; }, finishIntro };
