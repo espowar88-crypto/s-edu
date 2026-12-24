@@ -66,6 +66,15 @@ window.HUB = {
       tags: ["학생 수업", "설날 계기교육", "수준별 학습지"],
       url: "https://seollal-game.espowar.workers.dev/",
       img: "img/seollal.webp"
+    },
+    {
+      id: "duru-village",
+      title: "두루마을",
+      sub: "지역사회 적응 심부름 게임",
+      desc: "편의점에서 물건을 사고, 도서관에서 책을 빌리고, 키오스크로 음식을 주문해요. 병원과 약국, 우체국, 주민센터, 버스정류장까지 모두 열한 곳이 있어요. 지도를 보며 길을 찾아가고, 건물 안에 들어가 직접 해 봐요. 도움 단계는 학생마다 고를 수 있어요.",
+      tags: ["학생 수업", "지역사회 적응", "도움 단계 선택"],
+      url: "https://duru-village.espowar.workers.dev/",
+      img: "img/duru-village.webp"
     }
   ]
 };
