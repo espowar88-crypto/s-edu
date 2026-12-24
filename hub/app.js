@@ -363,15 +363,26 @@ let dust;
 
 /* ───────────── 7. 작업물 별 (자료 하나 = 별 하나, 자료끼리 이어진 별자리) ───────────── */
 const works = [];
-const hashStr = (str) => { let h = 2166136261; for (const ch of str) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-// 해바라기 씨 배치: 순서대로 바깥으로 퍼져서, 새 자료를 더해도 원래 별 자리는 그대로예요
-const SX = PORTRAIT ? 0.62 : 1.3, SY = PORTRAIT ? 1.25 : 0.62;
-H.works.forEach((w, i) => {
-  const r = rng(hashStr(w.id));
-  const ang = i * 2.39996 + 0.6, rad = 58 * Math.sqrt(i + 0.8);
-  const p = new THREE.Vector3(Math.cos(ang) * rad * SX + (r() - 0.5) * 18, Math.sin(ang) * rad * SY + (r() - 0.5) * 14, (r() - 0.5) * 80);
+// 나선 배치: 첫 자료가 맨 아래, 다음 자료일수록 가운데 축을 돌며 한 칸씩 올라가요.
+// 높이가 모두 달라서 우주가 어느 각도로 돌아도 가까운 별과 먼 별이 섞여 보이고 겹침이 적어요
+const TV = Math.tan(THREE.MathUtils.degToRad(55 / 2));
+const TALL = { radius: 540, spread: 0.185, bottom: -0.6, top: 0.49, start: 2.3, step: 1.95 }; // 휴대폰
+const WIDE = { radius: 360, spread: 0.36, bottom: -0.5, top: 0.5, start: 2.62, step: 2.65 }; // 넓은 화면
+let portrait = PORTRAIT, baseR = 0, baseAsp = 1;
+function placeWorks() {
+  baseAsp = innerWidth / innerHeight; portrait = baseAsp < 0.85;
+  const L = portrait ? TALL : WIDE, n = works.length;
+  baseR = L.radius;
+  works.forEach((w, i) => {
+    const a = L.start + i * L.step, rho = baseR * L.spread, t = n > 1 ? i / (n - 1) : 0.5;
+    w.pos.set(Math.cos(a) * rho, lerp(L.bottom, L.top, t) * baseR * TV, Math.sin(a) * rho);
+    w.g.position.copy(w.pos);
+  });
+}
+H.works.forEach((w) => {
+  const p = new THREE.Vector3();
   const color = new THREE.Color(w.hex);
-  const g = new THREE.Group(); g.position.copy(p);
+  const g = new THREE.Group();
   const mk = (tex, sc, op, col) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false })); sp.scale.setScalar(sc); g.add(sp); return sp; };
   const halo = mk(glowTex, 40, 0.5, color);
   const spikes = mk(spikeTex, 30, 0.85, new THREE.Color('#ffffff').lerp(color, 0.35));
@@ -381,25 +392,16 @@ H.works.forEach((w, i) => {
   works.push({ ...w, pos: p, g, halo, spikes, core, ring, color, hover: 0, phase: R() * 6 });
 });
 
-// 자료끼리 잇기: 가장 짧게 모두 잇는 선(최소 신장 트리) + 가까운 사이 몇 개 더
-const edges = [];
-if (works.length > 1) {
-  const inT = [0]; const key = (a, b) => (a < b ? a + '-' + b : b + '-' + a); const have = new Set();
-  while (inT.length < works.length) {
-    let best = null;
-    for (const i of inT) works.forEach((o, j) => { if (inT.includes(j)) return; const d = works[i].pos.distanceTo(o.pos); if (!best || d < best[2]) best = [i, j, d]; });
-    edges.push(best); have.add(key(best[0], best[1])); inT.push(best[1]);
-  }
-  const mean = edges.reduce((a, e) => a + e[2], 0) / edges.length;
-  works.forEach((a, i) => works.forEach((b, j) => { if (j <= i || have.has(key(i, j))) return; const d = a.pos.distanceTo(b.pos); if (d < mean * 1.2 && edges.length < works.length * 1.6) { edges.push([i, j, d]); have.add(key(i, j)); } }));
-}
-const linePos = [], lineCol = [];
-for (const [i, j] of edges) {
-  linePos.push(...works[i].pos.toArray(), ...works[j].pos.toArray());
-  lineCol.push(works[i].color.r, works[i].color.g, works[i].color.b, works[j].color.r, works[j].color.g, works[j].color.b);
-}
+placeWorks();
+
+// 자료끼리 잇기: 나선을 따라 순서대로
+const edges = works.slice(1).map((_, i) => [i, i + 1]);
+const linePos = new Float32Array(edges.length * 6), lineCol = [];
+const placeLines = () => edges.forEach(([i, j], k) => { works[i].pos.toArray(linePos, k * 6); works[j].pos.toArray(linePos, k * 6 + 3); });
+placeLines();
+for (const [i, j] of edges) lineCol.push(works[i].color.r, works[i].color.g, works[i].color.b, works[j].color.r, works[j].color.g, works[j].color.b);
 const lineGeo = new THREE.BufferGeometry();
-lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePos, 3));
+lineGeo.setAttribute('position', new THREE.BufferAttribute(linePos, 3));
 lineGeo.setAttribute('color', new THREE.Float32BufferAttribute(lineCol, 3));
 const lineMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false });
 const links = new THREE.LineSegments(lineGeo, lineMat); scene.add(links);
@@ -471,13 +473,8 @@ function updateWarp(dt) {
 
 /* ───────────── 10. 카메라 움직임 ───────────── */
 const orbit = { theta: 0, phi: 0.2, radius: 250, target: new THREE.Vector3(), vt: 0, vp: 0 };
-// 모든 별이 화면에 들어오도록 거리를 맞춰요 (별이 늘어나면 자동으로 멀리서 봐요)
-const homeRadius = () => {
-  const asp = innerWidth / innerHeight, tv = Math.tan(THREE.MathUtils.degToRad(55 / 2));
-  let mx = 40, my = 40, mz = 0;
-  for (const w of works) { mx = Math.max(mx, Math.abs(w.pos.x) + 30); my = Math.max(my, Math.abs(w.pos.y) + 46); mz = Math.max(mz, Math.abs(w.pos.z)); }
-  return clamp(Math.max(mx / (tv * asp), my / tv) * 1.12 + mz * 0.5, 230, 900);
-};
+// 별 자리는 지금 화면 비율에 맞춰 놓았으니, 화면이 더 좁아졌을 때만 뒤로 물러나요
+const homeRadius = () => clamp(baseR * Math.max(1, baseAsp * innerHeight / innerWidth), 230, 900);
 const homeOrbit = { radius: homeRadius(), target: new THREE.Vector3() };
 const look = new THREE.Vector3();
 const mouse = { x: 0, y: 0 };
@@ -502,7 +499,15 @@ works.forEach((w) => {
   el.innerHTML = `<b></b><i></i>`; el.querySelector('b').textContent = w.title; el.querySelector('i').textContent = w.sub || '';
   labelsEl.appendChild(el); w.el = el;
 });
-const measureLabels = () => works.forEach((w) => { w.lw = w.el.offsetWidth; });
+let hudBoxes = [];
+const measureLabels = () => {
+  works.forEach((w) => {
+    const sub = w.el.lastChild; w.el.classList.remove('brief');
+    w.lw = w.el.offsetWidth; w.lh = w.el.offsetHeight;
+    sub.style.display = 'none'; w.tw = w.el.offsetWidth; w.th = w.el.offsetHeight; sub.style.display = '';
+  });
+  hudBoxes = ['.brand', '.tools', '.hint'].map((q) => { const b = $(q).getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; });
+};
 measureLabels(); document.fonts?.ready.then(measureLabels); window.__measureLabels = measureLabels;
 const tmpV = new THREE.Vector3();
 function toScreen(v) {
@@ -510,17 +515,65 @@ function toScreen(v) {
   return { x: (tmpV.x * 0.5 + 0.5) * innerWidth, y: (-tmpV.y * 0.5 + 0.5) * innerHeight, front: tmpV.z < 1 };
 }
 let labelAlpha = 0;
+const hit = (a, b, m) => a[0] < b[2] + m && a[2] > b[0] - m && a[1] < b[3] + m && a[3] > b[1] - m;
+function lineHits(b, p, q) { // 선이 네모를 지나가는지
+  let t0 = 0, t1 = 1;
+  for (const [o, d, lo, hi] of [[p.sx, q.sx - p.sx, b[0], b[2]], [p.sy, q.sy - p.sy, b[1], b[3]]]) {
+    if (Math.abs(d) < 1e-6) { if (o < lo || o > hi) return false; continue; }
+    const u = (lo - o) / d, v = (hi - o) / d; t0 = Math.max(t0, Math.min(u, v)); t1 = Math.min(t1, Math.max(u, v));
+  }
+  return t0 < t1;
+}
+// 이름표 자리: 0 아래 · 1 위 · 2 오른쪽 · 3 왼쪽. 4~7은 같은 자리에 제목만
+function labelBox(w, slot) {
+  const side = slot % 4, full = slot < 4, k = w.lk;
+  const bw = (full ? w.lw : w.tw) * k, bh = (full ? w.lh : w.th) * k, gap = 20 * k;
+  const x = side === 2 ? w.sx + gap : side === 3 ? w.sx - gap - bw : clamp(w.sx - bw / 2, 8, Math.max(8, innerWidth - bw - 8));
+  const y = side === 0 ? w.sy + gap : side === 1 ? w.sy - gap - bh : w.sy - bh / 2;
+  return [x, y, x + bw, y + bh];
+}
+// 가까운 별부터 자리를 잡고, 이름표·별·제목·버튼과 겹치면 비켜요. 자리가 없으면 설명을, 그래도 없으면 이름표를 잠시 숨겨요
+function layoutLabels() {
+  const taken = [];
+  for (const w of [...works].sort((a, b) => a.dist - b.dist)) {
+    if (!w.front) continue;
+    let best = -1, bestCost = Infinity, bestBox = null;
+    for (let slot = 0; slot < 8; slot++) {
+      const b = labelBox(w, slot), keep = slot === w.slot, m = keep ? 0 : 5;
+      if (b[0] < 4 || b[2] > innerWidth - 4 || b[1] < 4 || b[3] > innerHeight - 4) continue;
+      if (hudBoxes.some((h) => hit(b, h, m)) || taken.some((o) => hit(b, o, m))) continue;
+      if (works.some((o) => o !== w && o.front && hit(b, [o.sx - 11, o.sy - 11, o.sx + 11, o.sy + 11], m))) continue;
+      let cost = (slot < 4 ? 0 : 6) + [0, 0.4, 0.2, 0.2][slot % 4] - (keep ? 1.2 : 0);
+      for (const [i, j] of edges) if (works[i].front && works[j].front && lineHits(b, works[i], works[j])) cost += 1;
+      if (cost < bestCost) { best = slot; bestCost = cost; bestBox = b; }
+    }
+    w.slot = best;
+    if (bestBox) taken.push(bestBox);
+  }
+}
 function updateLabels() {
   const flying = state !== 'idle' && state !== 'intro';
   for (const w of works) {
     const s = toScreen(w.pos); w.sx = s.x; w.sy = s.y; w.front = s.front;
-    const d = camera.position.distanceTo(w.pos);
-    let a = s.front ? clamp(1 - (d - 560) / 420, 0, 1) : 0;
+    w.dist = camera.position.distanceTo(w.pos);
+    w.near = homeOrbit.radius / w.dist; // 1보다 크면 가운데보다 가까운 별
+    w.lk = clamp(w.near, 0.94, 1.22);
+  }
+  if (!flying) layoutLabels();
+  for (const w of works) {
+    const shown = w.slot >= 0 && w.front;
+    let a = shown ? clamp(0.35 + w.near * 0.7, 0.72, 1) * clamp(w.near * 2.5 - 0.5, 0, 1) : 0;
     a *= labelAlpha; if (flying) a = 0;
     w.la = lerp(w.la || 0, a, 0.08);
     w.ly = lerp(w.ly || 0, w === hovered ? -4 : 0, 0.12);
+    if (shown) {
+      w.box = labelBox(w, w.slot);
+      const ox = w.box[0] - w.sx, oy = w.box[1] - w.sy, f = w.ox === undefined || w.la < 0.02 ? 1 : 0.14;
+      w.ox = lerp(w.ox ?? ox, ox, f); w.oy = lerp(w.oy ?? oy, oy, f);
+      w.el.dataset.side = w.slot % 4; w.el.classList.toggle('brief', w.slot > 3);
+    } else w.box = null;
     w.el.style.opacity = w.la.toFixed(3);
-    w.el.style.transform = `translate3d(${(s.x - (w.lw || 0) / 2).toFixed(2)}px,${(s.y + 21 + w.ly).toFixed(2)}px,0)`;
+    w.el.style.transform = `translate3d(${(w.sx + (w.ox || 0)).toFixed(2)}px,${(w.sy + (w.oy || 0) + w.ly).toFixed(2)}px,0) scale(${w.lk.toFixed(3)})`;
     w.el.classList.toggle('hot', w === hovered);
   }
 }
@@ -528,6 +581,8 @@ function updateLabels() {
 /* ───────────── 12. 고르기 (누르기·올리기) ───────────── */
 let hovered = null;
 function pick(x, y) {
+  const onLabel = works.find((w) => w.box && w.la > 0.4 && x >= w.box[0] && x <= w.box[2] && y >= w.box[1] && y <= w.box[3]);
+  if (onLabel) return onLabel;
   let best = null, bd = TOUCH ? 46 : 34;
   for (const w of works) { if (!w.front) continue; const d = Math.hypot(w.sx - x, w.sy - y); if (d < bd) { bd = d; best = w; } }
   return best;
@@ -727,6 +782,7 @@ function frame() {
   for (const w of works) {
     const isHot = w === hovered;
     w.hover = lerp(w.hover, isHot ? 1 : 0, 0.15);
+    w.g.scale.setScalar(clamp(w.near || 1, 0.8, 1.35)); // 원근보다 조금 더 크고 작게
     const br = REDUCE ? 1 : 1 + 0.12 * Math.sin(t * 1.3 + w.phase);
     if (state !== 'entering' && state !== 'popup' && !(state === 'returning' && w === current)) w.halo.scale.setScalar(40 * br + 10 * w.hover);
     w.spikes.material.rotation = REDUCE ? 0 : t * 0.05 + w.phase;
@@ -774,7 +830,7 @@ function frame() {
 }
 renderer.setAnimationLoop(frame);
 document.addEventListener('visibilitychange', () => { if (document.hidden) rest(); else wake(); });
-addEventListener('resize', () => { const r0 = homeOrbit.radius; homeOrbit.radius = homeRadius(); if (Math.abs(orbit.radius - r0) < 1) orbit.radius = homeOrbit.radius; camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); wake(); });
+addEventListener('resize', () => { const r0 = homeOrbit.radius; if (innerWidth / innerHeight < 0.85 !== portrait && state === 'idle') { placeWorks(); placeLines(); lineGeo.attributes.position.needsUpdate = true; } homeOrbit.radius = homeRadius(); if (Math.abs(orbit.radius - r0) < 1) orbit.radius = homeOrbit.radius; camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); measureLabels(); wake(); });
 
 // 확인용
 window.__hub = { pick: (x, y) => { const w = pick(x, y); return w ? w.id : null; }, pts: () => works.map((w) => [w.id, Math.round(w.sx), Math.round(w.sy), w.front]), flyTo: (id) => flyTo(works.find((w) => w.id === id)), skip, goBack, get state() { return state; }, finishIntro };
