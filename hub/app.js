@@ -39,7 +39,9 @@ function fillPop(w) {
   g('popCat').textContent = (w.tags || [])[0] || ''; g('popTitle').textContent = w.title; g('popSub').textContent = w.sub || '';
   g('popDesc').textContent = w.desc || '';
   g('popTags').innerHTML = ''; (w.tags || []).forEach((t) => { const sp = document.createElement('span'); sp.textContent = t; g('popTags').appendChild(sp); });
-  g('popOpen').href = w.url;
+  // 홈 화면에 추가한 앱으로 열었을 때, inside 자료는 브라우저 띠가 붙지 않게 play/ 안에서 연다. 브라우저에서는 지금처럼 새 창으로 연다
+  const app = navigator.standalone || matchMedia('(display-mode: standalone)').matches, open = g('popOpen');
+  if (app && w.inside) { open.href = '/play/?id=' + encodeURIComponent(w.id); open.removeAttribute('target'); } else { open.href = w.url; open.target = '_blank'; }
 }
 function fallbackToList() {
   const g = (id) => document.getElementById(id);
