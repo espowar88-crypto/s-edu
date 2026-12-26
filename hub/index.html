@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>벵가의 특수교육 아카이브</title>
-<meta name="claude:search" content="특수교육 자료 하나하나를 별로 띄운 우주 지도 페이지예요. 별을 누르면 카메라가 우주를 항해해 그 별 속으로 들어가고, 대표 이미지와 링크가 담긴 카드가 떠요. 성운, 은하, 고리 행성, 별똥별이 있는 실감 나는 밤하늘 분위기의 교육 자료 모음(허브)입니다.">
-<meta name="description" content="별 하나가 작업물 하나. 별을 눌러 우주를 항해하고 교육 자료를 열어요.">
+<meta name="claude:search" content="특수교육 자료 모음(허브) 첫 화면. 손으로 상하좌우로 돌리는 입체 별자리에서 주제를 고르면 자료 목록이 좁혀지고, 대표 이미지와 설명이 있는 줄을 누르면 자료가 바로 열린다. 성운과 은하가 있는 어두운 밤하늘 분위기.">
+<meta name="description" content="별자리에서 주제를 고르고, 특수교육 수업·연수 자료를 바로 열어요.">
 <meta name="theme-color" content="#03040b">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="벵가 아카이브">
 <meta property="og:type" content="website">
 <meta property="og:title" content="벵가의 특수교육 아카이브">
-<meta property="og:description" content="별 하나가 자료 하나. 별을 눌러 특수교육 수업·연수 자료로 항해해요.">
+<meta property="og:description" content="별자리에서 주제를 고르고, 특수교육 수업·연수 자료를 바로 열어요.">
 <meta property="og:image" content="https://venga-archive.espowar.workers.dev/og.jpg">
 <meta property="og:url" content="https://venga-archive.espowar.workers.dev/">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,194 +26,101 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
-:root{
-  --ink:#eef1ff; --ink-dim:#a9b0d6; --ink-faint:#6f76a3;
-  --glass:rgba(12,15,34,.62); --line:rgba(170,185,255,.18);
-  --accent:#ffe6a8;
+:root{color-scheme:dark;--ink:#eef1ff;--dim:#b4bbde;--line:rgba(170,185,255,.18);--accent:#ffe6a8;
   --sans:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
-  --serif:var(--sans); --hand:'Grandiflora One',var(--sans); --hs:1.12;
+  --hand:"Grandiflora One",var(--sans)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;background:#03040b;scroll-padding-top:64px}
+body{margin:0;color:var(--ink);font:15px/1.4 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+#sky{position:fixed;inset:0;height:100lvh;z-index:-1;background:#04050d}
+header{padding:calc(14px + env(safe-area-inset-top)) 16px 6px;max-width:1240px;margin:auto}
+h1{margin:0;font:400 30px/1.1 var(--hand);-webkit-text-stroke:.45px rgba(255,255,255,.55);text-shadow:0 0 12px rgba(160,180,255,.55)}
+h1 small{font:500 14px var(--sans);color:#c9cfee;-webkit-text-stroke:0;margin-right:7px;vertical-align:3px}
+h2{margin:0;font:600 13px/1.3 var(--sans);color:var(--c);display:flex;align-items:baseline;gap:6px}
+h2 span{color:var(--dim);font-weight:400}
+ul{list-style:none;margin:0;padding:0}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+b{font:400 19px/1.12 var(--hand);-webkit-text-stroke:.7px rgba(255,255,255,.75);text-shadow:0 1px 3px #000;text-wrap:balance}
+/* 찾기 줄: 자료가 적을 때는 숨겨요 */
+#find{position:sticky;top:0;z-index:2;background:rgba(6,8,20,.985);padding:6px max(14px,calc(50vw - 606px)) 7px;margin-bottom:8px}
+.few #find{display:none}
+#q{display:block;width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.07);color:var(--ink);font:16px var(--sans);padding:0 14px}
+#q::placeholder{color:var(--dim)}#q:focus{outline:2px solid var(--accent)}
+#nav{grid-template-columns:repeat(6,1fr);gap:4px}
+#nav button{border:0;border-radius:10px;background:none;color:var(--c);padding:3px 0;line-height:1.2}
+#nav span{display:block;font-weight:400;font-size:13px;color:var(--dim)}
+#nav button[aria-pressed=true]{background:var(--c);color:#12152c}#nav button[aria-pressed=true] span{color:#12152c}
+#none{padding:40px 0;text-align:center;color:var(--dim);grid-column:1/-1}
+
+/* 목록: 언제나 대표 이미지와 한 줄 설명. 많아도 덜 길도록 줄을 낮게 */
+main{padding:2px 14px;max-width:1240px;margin:auto}
+section{padding:6px 0 12px}
+h2{font-size:15px;padding-bottom:5px;border-bottom:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 28px}
+li{content-visibility:auto;contain-intrinsic-size:auto 57px;border-bottom:1px solid rgba(170,185,255,.1)}
+li a{display:flex;align-items:center;gap:12px;height:56px}
+li a:active{background:rgba(120,135,220,.22)}
+li img{flex:none;width:80px;height:45px;border-radius:6px;object-fit:cover;background:#12152c}
+li b{display:block;font-size:19px;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+li p{margin:0;font-size:13px;line-height:1.3;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@media(hover:hover){a:hover b{color:var(--accent)}}
+/* 별자리가 위로 지나가면 주제 단추가 찾기 칸 아래에 나와요 */
+#nav{display:none}
+.gap main{padding-top:42px}
+.past #nav{display:grid;position:absolute;left:0;right:0;top:100%;margin:0;padding:0 max(14px,calc(50vw - 606px)) 6px;background:rgba(6,8,20,.985)}
+#top{overflow-x:clip}
+/* 입체 별자리. 그리는 일은 sky.js */
+#scene{position:absolute;top:0;left:0;right:0;height:calc(500px + env(safe-area-inset-top));overflow:hidden;z-index:-1}
+#back{position:absolute;inset:0;width:100%;height:100%}
+#stars{position:absolute;left:0;top:0;width:100%;height:78%}
+#scene::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,5,13,.25),transparent 25%,transparent 56%,rgba(4,5,13,.75) 80%,#04050d)}
+#star-map{position:relative;height:264px;max-width:760px;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+#star-map:active{cursor:grabbing}
+#star-map button{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none;border:0;background:none;color:var(--ink);padding:0;will-change:transform}
+#star-map strong{position:absolute;left:0;top:0;transform-origin:0 0;width:max-content;white-space:nowrap;font:400 21px/26px var(--hand);-webkit-text-stroke:.6px rgba(255,255,255,.7);text-shadow:0 0 8px rgba(4,5,13,.9),0 0 10px var(--c)}
+#star-map strong span{font:400 13px var(--sans);color:#d5dbf8;-webkit-text-stroke:0}
+#star-map [aria-pressed=true] strong{color:var(--accent)}
+#u-all{margin:-12px 0 -8px auto;min-height:44px;border:0;background:none;color:var(--accent);padding:0 4px}
+#find{background:none}.past #find{background:rgba(6,8,20,.985);padding-top:calc(6px + env(safe-area-inset-top))}
+/* PC: 왼쪽에 별자리를 크게 고정하고 오른쪽 목록만 내려요 */
+@media(min-width:900px){
+  :root{--left:46vw}
+  header{position:fixed;z-index:1;left:0;top:0;width:var(--left);padding:40px 0 0 48px;margin:0;pointer-events:none}
+  h1{font-size:clamp(38px,3.7vw,56px)}h1 small{display:block;font-size:17px;margin:0 0 8px 3px}
+  #top{position:fixed;left:0;top:0;width:var(--left);height:100vh}
+  #scene{position:fixed;height:100vh}#stars{height:100%}
+  #scene::after{background:linear-gradient(90deg,transparent 34%,rgba(4,5,13,.93) 47%,rgba(4,5,13,.93))}
+  #star-map{position:absolute;inset:128px 0 24px;height:auto;max-width:none}
+  #star-map strong{font-size:28px;line-height:34px}#star-map strong span{font-size:15px}
+  #find,main{margin-left:var(--left);padding-left:28px;padding-right:44px}
+  .few #find,#find{display:block;background:linear-gradient(90deg,transparent,#04050d 28px);padding-top:20px;margin-bottom:0}
+  #nav,.past #nav{display:grid;position:static;margin:8px 0 0;padding:0;background:none}#nav button{min-height:46px}
+  main,.gap main{max-width:1100px;padding-top:12px}
+  ul{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  li{contain-intrinsic-size:auto 77px}li a{height:76px;gap:14px}li img{width:104px;height:58.5px}li b{font-size:21px;line-height:24px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}li p{font-size:14px}
 }
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#03040b;color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
-button{font:inherit;color:inherit}
-#space{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-#space.dragging{cursor:grabbing}
-#space.hovering{cursor:pointer}
-
-/* 별 이름표 */
-#labels{position:fixed;inset:0;pointer-events:none;z-index:2}
-.label{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;backface-visibility:hidden;
-  font-size:13px;color:var(--ink);text-shadow:0 0 14px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6);opacity:0;will-change:transform,opacity;transform-origin:0 0}
-.label b{display:block;font-family:var(--hand);font-weight:400;font-size:calc(16px * var(--hs));line-height:1.1;transition:color .4s ease}
-.label i{display:block;font-style:normal;font-size:11.5px;font-weight:400;color:var(--ink-dim);margin-top:2px;letter-spacing:.01em}
-.label.brief i{display:none}
-.label[data-side="2"]{text-align:left}.label[data-side="3"]{text-align:right}
-
-#lens{position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,6,.55) 100%)}
-#lens::after{content:"";position:absolute;inset:0;opacity:.07;mix-blend-mode:screen;background-image:var(--grain);background-size:180px}
-/* 위쪽 제목 */
-.hud{position:fixed;z-index:3;pointer-events:none}
-.brand{left:clamp(18px,3vw,40px);top:calc(clamp(16px,3vh,34px) + env(safe-area-inset-top))}
-.brand h1{margin:0 0 6px;font-family:var(--hand);font-weight:400;font-size:calc(clamp(30px,4.4vw,48px) * var(--hs));line-height:1;letter-spacing:0;
-  opacity:0;transform:translateY(10px);filter:blur(10px)}
-.ready .brand h1{animation:titleIn 2.4s cubic-bezier(.16,1,.3,1) .3s forwards}
-@keyframes titleIn{0%{opacity:0;transform:translateY(10px);filter:blur(10px);letter-spacing:.08em}60%{opacity:1}100%{opacity:1;transform:none;filter:blur(0);letter-spacing:0}}
-.brand p{margin:0;font-size:14px;color:#c9cfee;letter-spacing:-.005em;text-shadow:0 0 10px rgba(0,0,0,.9),0 1px 2px rgba(0,0,0,.9)}
-.fadein{opacity:0;transition:opacity 1.6s cubic-bezier(.16,1,.3,1) 1.2s}
-.ready .fadein{opacity:1}
-
-/* 아래쪽 별자리 고르기 */
-.dock{left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);pointer-events:auto;
-  display:flex;gap:8px;align-items:center;padding:6px;border-radius:999px;background:var(--glass);
-  border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
-.dock::-webkit-scrollbar{display:none}
-.chip{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;font-size:14px;color:var(--ink-dim);transition:background .2s,color .2s}
-.chip:hover,.chip.on{background:rgba(255,255,255,.08);color:var(--ink)}
-.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
-.chip:focus-visible,.btn:focus-visible,.tool:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.sep{width:1px;height:20px;background:var(--line);flex:none}
-
-.tools{right:clamp(14px,2.4vw,32px);top:calc(clamp(16px,3vh,34px) + env(safe-area-inset-top));display:flex;gap:8px;pointer-events:auto}
-.tool{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border-radius:999px;padding:8px 14px;font-size:13px;color:var(--ink-dim);cursor:pointer;white-space:nowrap}
-.tool:hover{color:var(--ink)}
-.hint{left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 10px);transform:translateX(-50%);font-size:12.5px;color:var(--ink-faint);letter-spacing:.06em;transition:opacity .6s}
-
-/* ── 글씨: 그랜디플로라 + 흐르는 빛 ── */
-:is(.brand h1 .t,.label b,.card h2,#list h2,#list li b){
-  color:transparent;-webkit-text-stroke:.45px rgba(255,255,255,.55);
-  background:linear-gradient(100deg,#f2f4ff 0%,#f2f4ff 40%,#fff1c2 50%,#f2f4ff 60%,#f2f4ff 100%);background-size:250% 100%;
-  -webkit-background-clip:text;background-clip:text;
-  filter:drop-shadow(0 0 6px rgba(160,180,255,.5)) drop-shadow(0 1px 2px rgba(0,0,0,.95));
-  animation:sheen 6s ease-in-out infinite}
-.label:nth-child(2n) b{animation-delay:-2s}.label:nth-child(3n) b{animation-delay:-4s}
-.label.hot b{background-image:linear-gradient(100deg,#ffe6a8 0%,#ffe6a8 40%,#fffaf0 50%,#ffe6a8 60%,#ffe6a8 100%)}
-@keyframes sheen{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
-.brand h1 .t{display:inline-block;animation-delay:2.7s}
-.brand h1 .k{display:block;font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:.02em;color:#c9cfee;margin:0 0 8px 2px;text-shadow:0 0 10px rgba(0,0,0,.9)}
-@media (prefers-reduced-motion:reduce){:is(.brand h1 .t,.label b,.card h2,#list h2,#list li b){animation:none!important;opacity:1}}
-/* 별 속으로 들어갈 때 빛 */
-#glow{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;
-  background:radial-gradient(circle at 50% 50%,var(--g1,#fff) 0%,var(--g2,#ffd) 22%,var(--g3,#a7b) 55%,#05060f 100%)}
-body.away .brand,body.away .tools,body.away .dock,body.away .hint{opacity:0!important;pointer-events:none;transition:opacity .5s}
-.brand,.tools,.dock{transition:opacity .6s}
-#glow::before,#glow::after{content:"";position:absolute;inset:-40%;border-radius:50%}
-#glow::before{background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.07) 0deg 1.6deg,rgba(255,255,255,0) 1.6deg 7deg);
-  -webkit-mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.6) 30%,transparent 62%);mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.6) 30%,transparent 62%);animation:spin 90s linear infinite}
-#glow::after{background:radial-gradient(circle,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 35%);animation:breathe 6s ease-in-out infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes breathe{50%{opacity:.55}}
-@media (prefers-reduced-motion:reduce){#glow::before,#glow::after{animation:none}}
-#skip{position:fixed;z-index:6;right:20px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 4px);display:none}
-.flying #skip{display:block}
-
-/* 팝업 */
-#pop{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;pointer-events:none;visibility:hidden}
-#pop.show{pointer-events:auto;visibility:visible}
-.card{width:min(560px,100%);max-height:calc(100vh - 40px);overflow:auto;border-radius:22px;
-  background:linear-gradient(180deg,rgba(18,21,46,.86),rgba(8,10,24,.92));border:1px solid rgba(200,210,255,.2);
-  box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.03) inset;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  opacity:0;transform:translateY(18px) scale(.96);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.9,.25,1.05)}
-#pop.show .card{opacity:1;transform:none}
-.card .shot{position:relative;aspect-ratio:16/9;background:#0b0d1d;overflow:hidden}
-.card .shot img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-#pop.show .card .shot img{transform:none}
-.card .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,10,24,.85))}
-.card .body{padding:18px 22px 22px}
-.cat{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.12em;color:var(--c)}
-.cat::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
-.card h2{margin:8px 0 4px;font-family:var(--hand);font-weight:400;font-size:calc(29px * var(--hs));line-height:1.15;word-break:keep-all;text-wrap:balance}
-.card .sub{color:var(--ink-dim);font-size:14px}
-.card p{margin:12px 0 0;color:#cfd4f2;line-height:1.7;font-size:15.5px;letter-spacing:-.005em;word-break:keep-all}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tags span{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink-dim)}
-.acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 18px;font-size:15px;cursor:pointer;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.04)}
-.btn.main{background:var(--accent);color:#1a1530;border-color:transparent;font-weight:700}
-.btn.main:hover{filter:brightness(1.06)}
-.btn svg{width:17px;height:17px}
-
-/* 목록 보기 */
-#list{position:fixed;inset:0;z-index:7;display:none;background:rgba(3,4,11,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:auto;padding:70px 20px 40px}
-#list.show{display:block}
-#list .wrap{max-width:760px;margin:0 auto}
-#list h2{margin:0 0 18px;font-family:var(--hand);font-weight:400;font-size:calc(26px * var(--hs))}
-#list h3{display:flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.1em;color:var(--c);margin:26px 0 10px}
-#list h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
-#list ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-#list li button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:14px;padding:10px;cursor:pointer}
-#list li button:hover{background:rgba(255,255,255,.07)}
-#list li img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}
-#list li b{display:block;font-family:var(--hand);font-weight:400;font-size:calc(18px * var(--hs));line-height:1.15;word-break:keep-all}
-#list li i{font-style:normal;font-size:13px;color:var(--ink-dim)}
-#list .close{position:fixed;right:20px;top:18px}
-/* 3D가 안 되는 기기: 별 배경 위에 목록을 바로 보여 줘요 */
-body.no3d{background:radial-gradient(1200px 700px at 70% 20%,rgba(90,60,160,.35),transparent 60%),radial-gradient(900px 600px at 10% 80%,rgba(30,120,150,.28),transparent 60%),#03040b;overflow:auto}
-#list.static{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:calc(150px + env(safe-area-inset-top));z-index:2}
-#list.static .close,#list.static h2{display:none}
-
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (max-width:640px){
-  .brand p{display:none}
-  .chip{padding:8px 11px;font-size:13px}
-  .card h2{font-size:calc(25px * var(--hs))}
-  .hint{display:none}
-  .tools{top:auto;right:auto;left:50%;transform:translateX(-50%);bottom:calc(max(16px,env(safe-area-inset-bottom)))}
-}
-@media (prefers-reduced-motion:reduce){
-  .brand h1{opacity:1;transform:none;filter:none;animation:none!important}
-  .card,.card .shot img{transition:opacity .2s!important;transform:none!important}
-}
+button{font:600 14px var(--sans);min-height:44px;cursor:pointer}
+main{min-height:70vh}
 </style>
 </head>
 <body>
-<canvas id="space" aria-label="작업물 별자리 지도. 별을 누르면 작업물이 열려요. 목록으로 보기 버튼으로도 고를 수 있어요."></canvas>
-<div id="labels" aria-hidden="true"></div>
-<div id="lens" aria-hidden="true"></div>
-
-<header class="hud brand">
-  <h1><span class="k" id="kicker">벵가의</span><span class="t" id="title">특수교육 아카이브</span></h1>
-  <p class="fadein" id="subtitle"></p>
-</header>
-
-<div class="hud tools fadein">
-  <button class="tool" id="homeBtn" type="button">처음 자리로</button>
-  <button class="tool" id="openList" type="button">목록으로 보기</button>
+<div id="sky"></div>
+<header><h1><small id="kicker">벵가의</small><span id="title">특수교육 아카이브</span></h1></header>
+<div id="scene" aria-hidden="true"><canvas id="back"></canvas><canvas id="stars"></canvas></div>
+<div id="top">
+  <div id="star-map" role="group" aria-label="입체 별자리에서 주제 고르기"></div>
 </div>
-
-<div class="hud hint fadein" id="hint">별을 누르면 그 별로 날아가요 · 끌어서 둘러보기</div>
-
-<div id="glow"></div>
-<button class="tool" id="skip" type="button">건너뛰기</button>
-
-<div id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle">
-  <article class="card" id="card">
-    <div class="shot"><img id="popImg" alt=""></div>
-    <div class="body">
-      <span class="cat" id="popCat"></span>
-      <h2 id="popTitle"></h2>
-      <div class="sub" id="popSub"></div>
-      <p id="popDesc"></p>
-      <div class="tags" id="popTags"></div>
-      <div class="acts">
-        <a class="btn main" id="popOpen" target="_blank" rel="noopener">자료 열기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-        <button class="btn" id="popBack" type="button">우주로 돌아가기</button>
-      </div>
-    </div>
-  </article>
+<div id="find">
+  <input id="q" type="search" placeholder="제목이나 초성으로 찾기" aria-label="자료 찾기" autocomplete="off" enterkeyhint="search">
+  <div id="nav" role="group" aria-label="주제 고르기"></div>
 </div>
-
-<section id="list" aria-label="작업물 목록">
-  <button class="tool close" id="closeList" type="button">닫기</button>
-  <div class="wrap"><h2>모든 작업물</h2><div id="listBody"></div></div>
-</section>
-
-<p class="sr" id="live" aria-live="polite"></p>
-
+<main id="main"></main>
+<noscript>자료 목록을 보려면 자바스크립트를 켜 주세요.</noscript>
 <script src="works.js"></script>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script type="module" src="app.js"></script>
+<script src="sphere.js"></script>
+<script src="sky.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
