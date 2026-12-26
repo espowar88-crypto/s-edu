@@ -77,6 +77,15 @@ window.HUB = {
       url: "https://duru-village.espowar.workers.dev/",
       inside: true,
       img: "img/duru-village.webp"
+    },
+    {
+      id: "evacuation-drill",
+      title: "위기 상황, 어떻게 대피할까요?",
+      sub: "재난 대피 학습자료",
+      desc: "쉬는 시간에 사이렌이 울려요. 화재와 지진 가운데 하나를 골라 움직이는 만화로 대피하는 방법을 배워요. 화재 편은 친구들과 3층 복도에서 운동장까지 직접 걸어 나가 보고, 네 컷 만화를 채우며 정리해요. 소리를 끄거나 움직임을 줄일 수 있어요. 공습 대비 훈련은 만드는 중이에요.",
+      tags: ["학생 수업", "재난 대피 훈련", "3D 체험"],
+      url: "https://evacuation-drill.espowar.workers.dev/",
+      img: "img/evacuation-drill.webp"
     }
   ]
 };
