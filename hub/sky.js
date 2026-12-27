@@ -59,7 +59,7 @@ function makeSky(box, scene, topics) {
     const c = R() * 2 - 1, q = Math.sqrt(1 - c * c), a = R() * TAU, r = 3 + R() * 6, m = R() ** 5; return [Math.cos(a) * q * r, c * r, Math.sin(a) * q * r, 2.2 + m * 9 + R(), .35 + .6 * R(), TEMP[Math.min(4, R() * 5 | 0)], R() * TAU];
   });
 
-  let W = 0, H = 0, CW = 0, CH = 0, ox = 0, oy = 0, dpr = 1, U = 100, big = 1, hold = null, sel = '', goal = -1, t = 0;
+  let W = 0, H = 0, CW = 0, CH = 0, ox = 0, oy = 0, my = 0, bar = 0, dpr = 1, U = 100, big = 1, hold = null, sel = '', goal = -1, t = 0;
   // 자세는 3x3 행렬 하나. 화면의 가로축·세로축으로 조금씩 돌려 쌓아서, 뒤집혀도 손가락 방향대로 돌아요
   let M = [1, 0, 0, 0, 1, 0, 0, 0, 1], wx = 0, wy = 1.6, dir = [0, 1]; // wx: 위아래, wy: 좌우로 도는 빠르기
   const spin = (x, y, z) => [M[0] * x + M[1] * y + M[2] * z, M[3] * x + M[4] * y + M[5] * z, M[6] * x + M[7] * y + M[8] * z];
@@ -79,21 +79,22 @@ function makeSky(box, scene, topics) {
     const img = new Image(); img.onload = () => {
       const make = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }, prog = gl.createProgram();
       gl.attachShader(prog, make(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
-      gl.attachShader(prog, make(gl.FRAGMENT_SHADER, `precision highp float;uniform sampler2D s;uniform mat3 m;uniform vec4 v;
+      gl.attachShader(prog, make(gl.FRAGMENT_SHADER, `precision highp float;uniform sampler2D s;uniform mat3 m;uniform vec4 v;uniform vec2 b;
         void main(){vec3 d=normalize(vec3(gl_FragCoord.x-v.x,v.y-gl_FragCoord.y,-v.z))*m;
-        gl_FragColor=vec4(texture2D(s,vec2(fract(atan(d.x,-d.z)/6.2831853+.45),acos(clamp(d.y,-1.,1.))/3.14159265)).rgb*v.w,1.);}`));
+        gl_FragColor=vec4(texture2D(s,vec2(fract(atan(d.x,-d.z)/6.2831853+.45),acos(clamp(d.y,-1.,1.))/3.14159265)).rgb*v.w*(1.+.7*clamp((gl_FragCoord.y-b.x)*b.y,0.,1.)),1.);}`));
       gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return; gl.useProgram(prog);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-      uni = { m: gl.getUniformLocation(prog, 'm'), v: gl.getUniformLocation(prog, 'v') }; if (W) paint();
+      uni = { m: gl.getUniformLocation(prog, 'm'), v: gl.getUniformLocation(prog, 'v'), b: gl.getUniformLocation(prog, 'b') }; if (W) paint();
     }; img.src = SPHERE;
   }
   function paintBack() {
     if (!uni) return; const k = back.width / back.clientWidth, h = back.clientHeight;
     gl.viewport(0, 0, back.width, back.height);
     gl.uniformMatrix3fv(uni.m, false, [M[0], M[3], M[6], M[1], M[4], M[7], M[2], M[5], M[8]]);
+    gl.uniform2f(uni.b, (h - bar * 1.72) * k, bar ? 1 / (bar * 1.72 * k) : 0); // 아이폰이 어둡게 덮는 맨 위는 그만큼 밝게 그려요
     gl.uniform4f(uni.v, ox * k, (h - oy) * k, Math.max(h, CW * .55) * .82 * k, 1.12); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   const put = (img, x, y, s, a) => { if (a > .004) { ctx.globalAlpha = a; ctx.drawImage(img, x - s / 2, y - s / 2, s, s); } };
@@ -102,11 +103,6 @@ function makeSky(box, scene, topics) {
     paintBack();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, CW, CH); ctx.globalCompositeOperation = 'lighter';
     const low = CH < scene.clientHeight ? 90 : 1; // 아래가 목록으로 이어지는 화면에서는 끝으로 갈수록 사라져요
-    for (const [x, y, z, s, a, img, ph] of far) {
-      const p = spin(x, y, z); if (p[2] > EYE * .7) continue; // 눈앞과 등 뒤의 별은 건너뛰어요
-      const k = EYE / (EYE - p[2]), X = ox + p[0] * k * U * 1.5, Y = oy + p[1] * k * U * 1.5; if (X < -9 || X > CW + 9 || Y < -9 || Y > CH) continue;
-      put(img, X, Y, s * Math.min(1.6, .75 + k * .5), a * (STILL ? 1 : .82 + .18 * Math.sin(t * 1.7 + ph)) * Math.min(1, (CH - Y) / low));
-    }
     const P = [...stars.map((s) => s.at), ...plan.joint].map(at), fade = (k) => Math.max(.24, Math.min(1, (k - .55) * 1.5));
     plan.line.forEach(([m, n], i) => { // 선: 별 가까이에서 스며들듯 사라지고, 가까운 쪽이 더 굵고 밝아요
       const a = P[m], b = P[n], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, g = ctx.createLinearGradient(a[0], a[1], b[0], b[1]), dim = (sel ? .6 : 1) * grow, near = (a[2] + b[2]) / 2;
@@ -130,12 +126,20 @@ function makeSky(box, scene, topics) {
       s.n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
       dots(false); put(s.big, x, y, 118 * up * tw, dim); dots(true); // 뒤쪽 별은 주제 별 뒤로, 앞쪽 별은 앞으로 지나가요
     }
+    // 별의 십자 빛이 제목 글자에 닿기 전에 스며들듯 사라져요
+    const veil = ctx.createLinearGradient(0, my - 22, 0, my + 14); veil.addColorStop(0, '#000'); veil.addColorStop(1, 'transparent');
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = veil; ctx.fillRect(0, 0, CW, my + 14); ctx.globalCompositeOperation = 'lighter';
+    for (const [x, y, z, s, a, img, ph] of far) {
+      const p = spin(x, y, z); if (p[2] > EYE * .7) continue; // 눈앞과 등 뒤의 별은 건너뛰어요
+      const k = EYE / (EYE - p[2]), X = ox + p[0] * k * U * 1.5, Y = oy + p[1] * k * U * 1.5; if (X < -9 || X > CW + 9 || Y < -9 || Y > CH) continue;
+      put(img, X, Y, s * Math.min(1.6, .75 + k * .5), a * (STILL ? 1 : .82 + .18 * Math.sin(t * 1.7 + ph)) * Math.min(1, (CH - Y) / low));
+    }
     // 이름표: 가까운 별부터 아래·위·오른쪽·왼쪽 중 빈 자리를 골라요. 맨 위 제목 자리와 찾기 칸은 비워 둬요
     const cross = (r, a, b) => { // 선이 네모를 지나가는지
       let u = 0, v = 1; for (const q of [0, 1]) { const d = b[q] - a[q]; if (Math.abs(d) < 1e-6) { if (a[q] < r[q] || a[q] > r[q + 2]) return false; continue; } const m = (r[q] - a[q]) / d, n = (r[q + 2] - a[q]) / d; u = Math.max(u, Math.min(m, n)); v = Math.min(v, Math.max(m, n)); }
       return u < v;
     };
-    const taken = [], top = oy - H / 2 - 8, end = oy + H / 2 + 10, right = Math.min(CW, ox + Math.max(W / 2, CW > 899 ? 0 : CW));
+    const taken = [], top = my, end = my + H + 10, right = Math.min(CW, ox + Math.max(W / 2, CW > 899 ? 0 : CW));
     for (const [s, [x, y, k]] of order.reverse()) {
       const z = Math.max(.92, Math.min(1.16, .3 + k * .72)), w = s.w * z, h = s.h * z, gap = (8 + 6 * k) * big; let best = -1, cost = 99, box4 = null;
       for (let q = 0; q < 12; q++) { // 아래, 위, 오른쪽, 왼쪽, 대각선 네 곳, 조금 떨어진 위아래와 양옆
@@ -149,7 +153,7 @@ function makeSky(box, scene, topics) {
       const fresh = s.slot < 0; s.slot = best; s.box = box4; s.x = x; s.y = y;
       if (box4) { taken.push(box4); const m = fresh ? 1 : .2; s.lx += (box4[0] - x - s.lx) * m; s.ly += (box4[1] - y - s.ly) * m; }
       s.show += ((box4 ? 1 : 0) - s.show) * .22;
-      s.b.style.transform = `translate3d(${(x - ox + W / 2).toFixed(2)}px,${(y - oy + H / 2).toFixed(2)}px,0)`;
+      s.b.style.transform = `translate3d(${(x - ox + W / 2).toFixed(2)}px,${(y - my).toFixed(2)}px,0)`;
       s.b.style.zIndex = Math.round(k * 50); s.tag.style.transform = `translate3d(${s.lx.toFixed(2)}px,${s.ly.toFixed(2)}px,0) scale(${z.toFixed(3)})`;
       s.tag.style.opacity = (s.show * Math.max(.78, Math.min(1, .2 + k * .75)) * (sel && sel !== s.o.id ? .75 : 1)).toFixed(3);
     }
@@ -183,8 +187,8 @@ function makeSky(box, scene, topics) {
   const measure = () => stars.forEach((s) => { s.w = s.tag.offsetWidth || 60; s.h = s.tag.offsetHeight || 26; });
   function size() {
     const r = box.getBoundingClientRect(), q = scene.getBoundingClientRect(); if (!r.width) return;
-    W = r.width; H = r.height; CW = q.width; CH = canvas.offsetHeight; ox = r.left - q.left + W / 2; oy = r.top - q.top + H / 2;
-    U = Math.min(W * .345, H * .475); big = Math.max(1, Math.min(1.7, U / 150)); // 어느 쪽으로 돌려도 영역 밖으로 나가지 않는 크기
+    W = r.width; H = r.height; CW = q.width; CH = canvas.offsetHeight; ox = r.left - q.left + W / 2; my = r.top - q.top; oy = my + H / 2 + 8; bar = parseFloat(getComputedStyle(scene).paddingTop) || 0; // my: 별자리 영역의 맨 위, bar: 상태 표시줄 높이
+    U = Math.min(W * .345, H * .43); big = Math.max(1, Math.min(1.7, U / 150)); // 어느 쪽으로 돌려도 영역 밖으로 나가지 않는 크기
     dpr = Math.min(devicePixelRatio || 1, cap, Math.sqrt(2.6e6 / (CW * CH))); canvas.width = CW * dpr; canvas.height = CH * dpr;
     const k = Math.min(dpr, 1, Math.sqrt(1.3e6 / (CW * back.clientHeight))); back.width = CW * k; back.height = back.clientHeight * k;
     measure(); paint();
